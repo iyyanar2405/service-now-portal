@@ -1,0 +1,769 @@
+<!-- ============================================================================ -->
+<!-- 4. HTML TEMPLATE EXAMPLES -->
+<!-- ============================================================================ -->
+
+<!-- Basic Widget HTML Template -->
+<!-- File: HTML Template -->
+<div class="widget-container" ng-class="{'loading': c.loading}">
+  
+  <!-- Widget Header -->
+  <div class="widget-header" ng-if="c.options.show_header !== 'false'">
+    <h3 class="widget-title">
+      <i class="{{c.options.icon || 'fa fa-list'}}" aria-hidden="true"></i>
+      {{c.title}}
+    </h3>
+    
+    <div class="widget-actions">
+      <button type="button" 
+              class="btn btn-sm btn-default" 
+              ng-click="c.refreshWidget()"
+              title="Refresh">
+        <i class="fa fa-refresh" ng-class="{'fa-spin': c.loading}"></i>
+      </button>
+      
+      <div class="btn-group" ng-if="c.options.show_export === 'true'">
+        <button type="button" 
+                class="btn btn-sm btn-default dropdown-toggle" 
+                data-toggle="dropdown">
+          <i class="fa fa-download"></i> Export <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="#" ng-click="c.exportData('csv')">CSV</a></li>
+          <li><a href="#" ng-click="c.exportData('json')">JSON</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Search and Filters -->
+  <div class="widget-search" ng-if="c.showSearch">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="input-group">
+          <input type="text" 
+                 class="form-control" 
+                 placeholder="Search..." 
+                 ng-model="c.formData.search"
+                 ng-keypress="($event.which === 13) && c.performSearch()">
+          <span class="input-group-btn">
+            <button class="btn btn-default" 
+                    type="button" 
+                    ng-click="c.performSearch()">
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="btn-group pull-right">
+          <button type="button" 
+                  class="btn btn-default"
+                  ng-click="c.clearSearch()">
+            <i class="fa fa-times"></i> Clear
+          </button>
+          
+          <button type="button" 
+                  class="btn btn-primary"
+                  ng-click="c.openModal('createModal')"
+                  ng-if="c.options.allow_create === 'true'">
+            <i class="fa fa-plus"></i> Create New
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Advanced Filters -->
+    <div class="row" ng-if="c.options.show_filters === 'true'">
+      <div class="col-md-12">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Status:</label>
+            <select class="form-control input-sm" 
+                    ng-model="c.formData.filters.state"
+                    ng-change="c.applyFilter('state', c.formData.filters.state)">
+              <option value="">All</option>
+              <option value="1">New</option>
+              <option value="2">In Progress</option>
+              <option value="6">Resolved</option>
+              <option value="7">Closed</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Priority:</label>
+            <select class="form-control input-sm" 
+                    ng-model="c.formData.filters.priority"
+                    ng-change="c.applyFilter('priority', c.formData.filters.priority)">
+              <option value="">All</option>
+              <option value="1">Critical</option>
+              <option value="2">High</option>
+              <option value="3">Moderate</option>
+              <option value="4">Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Error Display -->
+  <div class="alert alert-danger" ng-if="c.error">
+    <i class="fa fa-exclamation-triangle"></i>
+    {{c.error}}
+  </div>
+  
+  <!-- Loading Indicator -->
+  <div class="loading-overlay" ng-if="c.loading">
+    <div class="loading-spinner">
+      <i class="fa fa-spinner fa-spin fa-2x"></i>
+      <p>Loading...</p>
+    </div>
+  </div>
+  
+  <!-- Data Table -->
+  <div class="widget-content" ng-if="!c.loading && !c.error">
+    
+    <!-- Selection Controls -->
+    <div class="selection-controls" ng-if="c.allowSelection && c.data.items.length > 0">
+      <label class="checkbox-inline">
+        <input type="checkbox" 
+               ng-checked="c.allSelected()"
+               ng-click="c.selectAll()"> 
+        Select All ({{c.formData.selectedItems.length}} selected)
+      </label>
+      
+      <div class="selected-actions" ng-if="c.formData.selectedItems.length > 0">
+        <button class="btn btn-sm btn-warning" 
+                ng-click="c.bulkAction('update')">
+          <i class="fa fa-edit"></i> Bulk Update
+        </button>
+        <button class="btn btn-sm btn-danger" 
+                ng-click="c.bulkAction('delete')">
+          <i class="fa fa-trash"></i> Delete Selected
+        </button>
+      </div>
+    </div>
+    
+    <!-- Responsive Table -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th ng-if="c.allowSelection" class="selection-column">
+              <span class="sr-only">Select</span>
+            </th>
+            <th ng-repeat="column in c.data.columns" 
+                class="sortable-column"
+                ng-click="c.sortBy(column.field)">
+              {{column.label}}
+              <i class="fa fa-sort" 
+                 ng-class="{
+                   'fa-sort-up': c.sortField === column.field && c.sortDirection === 'asc',
+                   'fa-sort-down': c.sortField === column.field && c.sortDirection === 'desc'
+                 }"></i>
+            </th>
+            <th class="actions-column">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="item in c.data.items track by item.sys_id" 
+              ng-class="{'selected': c.isItemSelected(item)}">
+            
+            <!-- Selection Checkbox -->
+            <td ng-if="c.allowSelection" class="selection-column">
+              <input type="checkbox" 
+                     ng-checked="c.isItemSelected(item)"
+                     ng-click="c.selectItem(item)">
+            </td>
+            
+            <!-- Data Columns -->
+            <td ng-repeat="column in c.data.columns" 
+                ng-click="c.navigateToItem(item)"
+                class="clickable-cell">
+              
+              <!-- Handle different field types -->
+              <span ng-switch="column.type">
+                
+                <!-- Reference fields -->
+                <span ng-switch-when="reference">
+                  <a href="#" ng-click="c.openReference(item[column.field])">
+                    {{item[column.field + '_display'] || item[column.field]}}
+                  </a>
+                </span>
+                
+                <!-- Date fields -->
+                <span ng-switch-when="date">
+                  {{c.formatDate(item[column.field])}}
+                </span>
+                
+                <!-- Currency fields -->
+                <span ng-switch-when="currency">
+                  {{c.formatCurrency(item[column.field])}}
+                </span>
+                
+                <!-- Boolean fields -->
+                <span ng-switch-when="boolean">
+                  <i class="fa" 
+                     ng-class="item[column.field] === 'true' ? 'fa-check text-success' : 'fa-times text-danger'"></i>
+                </span>
+                
+                <!-- Status/State fields with badges -->
+                <span ng-switch-when="state">
+                  <span class="label" ng-class="c.getStateClass(item[column.field])">
+                    {{item[column.field + '_display']}}
+                  </span>
+                </span>
+                
+                <!-- Priority fields with colors -->
+                <span ng-switch-when="priority">
+                  <span class="priority-indicator" ng-class="c.getPriorityClass(item[column.field])">
+                    {{item[column.field + '_display']}}
+                  </span>
+                </span>
+                
+                <!-- Default text fields -->
+                <span ng-switch-default>
+                  <span ng-if="column.truncate">
+                    {{c.truncateText(item[column.field + '_display'] || item[column.field], column.truncate)}}
+                  </span>
+                  <span ng-if="!column.truncate">
+                    {{item[column.field + '_display'] || item[column.field]}}
+                  </span>
+                </span>
+                
+              </span>
+            </td>
+            
+            <!-- Action Buttons -->
+            <td class="actions-column">
+              <div class="btn-group btn-group-xs">
+                <button type="button" 
+                        class="btn btn-default" 
+                        ng-click="c.viewItem(item)"
+                        title="View">
+                  <i class="fa fa-eye"></i>
+                </button>
+                
+                <button type="button" 
+                        class="btn btn-default" 
+                        ng-click="c.openModal('editModal', item)"
+                        ng-if="item._canWrite"
+                        title="Edit">
+                  <i class="fa fa-edit"></i>
+                </button>
+                
+                <button type="button" 
+                        class="btn btn-danger" 
+                        ng-click="c.deleteItem(item.sys_id)"
+                        ng-if="item._canDelete"
+                        title="Delete">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
+            </td>
+            
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Empty State -->
+    <div class="empty-state text-center" ng-if="c.data.items.length === 0">
+      <i class="fa fa-inbox fa-3x text-muted"></i>
+      <h4>No items found</h4>
+      <p class="text-muted">
+        <span ng-if="c.formData.search">No items match your search criteria.</span>
+        <span ng-if="!c.formData.search">No items are available.</span>
+      </p>
+      <button class="btn btn-primary" 
+              ng-click="c.openModal('createModal')"
+              ng-if="c.options.allow_create === 'true'">
+        <i class="fa fa-plus"></i> Create First Item
+      </button>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="widget-pagination" ng-if="c.data.totalCount > c.itemsPerPage">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="pagination-info">
+            Showing {{((c.currentPage - 1) * c.itemsPerPage) + 1}} to 
+            {{Math.min(c.currentPage * c.itemsPerPage, c.data.totalCount)}} 
+            of {{c.data.totalCount}} items
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="text-right">
+            <button class="btn btn-default" 
+                    ng-click="c.loadMore()"
+                    ng-if="c.data.hasMore && !c.loading">
+              Load More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  
+</div>
+
+<!-- Create/Edit Modal -->
+<div class="modal fade" id="createModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h4 class="modal-title">
+          {{c.modalAction === 'edit' ? 'Edit' : 'Create'}} Item
+        </h4>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Dynamic Form Fields -->
+        <form name="itemForm" novalidate>
+          <div class="row" ng-repeat="field in c.formConfig.fields">
+            <div class="col-md-{{field.width || 12}}">
+              
+              <div class="form-group" 
+                   ng-class="{'has-error': c.formErrors[field.name].length > 0}">
+                
+                <label class="control-label">
+                  {{field.label}}
+                  <span class="required" ng-if="field.mandatory">*</span>
+                </label>
+                
+                <!-- Text Input -->
+                <input ng-if="field.type === 'string'" 
+                       type="text" 
+                       class="form-control" 
+                       ng-model="c.formData[field.name]"
+                       ng-blur="c.validateField(field.name)"
+                       ng-required="field.mandatory"
+                       placeholder="{{field.placeholder}}">
+                
+                <!-- Textarea -->
+                <textarea ng-if="field.type === 'text'" 
+                          class="form-control" 
+                          rows="{{field.rows || 3}}"
+                          ng-model="c.formData[field.name]"
+                          ng-blur="c.validateField(field.name)"
+                          ng-required="field.mandatory"
+                          placeholder="{{field.placeholder}}"></textarea>
+                
+                <!-- Select -->
+                <select ng-if="field.type === 'choice'" 
+                        class="form-control"
+                        ng-model="c.formData[field.name]"
+                        ng-blur="c.validateField(field.name)"
+                        ng-required="field.mandatory">
+                  <option value="">Select...</option>
+                  <option ng-repeat="option in field.choices" 
+                          value="{{option.value}}">
+                    {{option.label}}
+                  </option>
+                </select>
+                
+                <!-- Reference Field with Typeahead -->
+                <div ng-if="field.type === 'reference'">
+                  <input type="text" 
+                         class="form-control"
+                         ng-model="c.formData[field.name + '_display']"
+                         placeholder="Type to search..."
+                         uib-typeahead="item.display_value for item in c.searchReference(field, $viewValue)"
+                         typeahead-on-select="c.formData[field.name] = $item.sys_id"
+                         typeahead-min-length="2"
+                         typeahead-loading="c.loadingReference">
+                  <i ng-show="c.loadingReference" class="fa fa-spinner fa-spin"></i>
+                </div>
+                
+                <!-- Date Picker -->
+                <div ng-if="field.type === 'date'" class="input-group">
+                  <input type="text" 
+                         class="form-control" 
+                         uib-datepicker-popup="{{field.dateFormat || 'yyyy-MM-dd'}}"
+                         ng-model="c.formData[field.name]"
+                         is-open="field.datePickerOpen"
+                         ng-required="field.mandatory">
+                  <span class="input-group-btn">
+                    <button type="button" 
+                            class="btn btn-default" 
+                            ng-click="field.datePickerOpen = true">
+                      <i class="fa fa-calendar"></i>
+                    </button>
+                  </span>
+                </div>
+                
+                <!-- Checkbox -->
+                <div ng-if="field.type === 'boolean'" class="checkbox">
+                  <label>
+                    <input type="checkbox" 
+                           ng-model="c.formData[field.name]">
+                    {{field.checkboxLabel || 'Yes'}}
+                  </label>
+                </div>
+                
+                <!-- Error Messages -->
+                <div class="help-block" ng-if="c.formErrors[field.name].length > 0">
+                  <div ng-repeat="error in c.formErrors[field.name]">{{error}}</div>
+                </div>
+                
+                <!-- Help Text -->
+                <div class="help-block" ng-if="field.help_text">
+                  <small class="text-muted">{{field.help_text}}</small>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" 
+                class="btn btn-default" 
+                ng-click="c.closeModal()">
+          Cancel
+        </button>
+        <button type="button" 
+                class="btn btn-primary" 
+                ng-click="c.submitForm()"
+                ng-disabled="c.isSubmitting || itemForm.$invalid">
+          <i class="fa fa-spinner fa-spin" ng-if="c.isSubmitting"></i>
+          {{c.modalAction === 'edit' ? 'Update' : 'Create'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Form Widget HTML Template -->
+<!-- File: HTML Template for Form Widget -->
+<div class="form-widget-container">
+  
+  <!-- Form Header -->
+  <div class="form-header" ng-if="c.options.show_title !== 'false'">
+    <h2 class="form-title">{{c.options.title || 'Form'}}</h2>
+    <p class="form-description" ng-if="c.options.description">
+      {{c.options.description}}
+    </p>
+  </div>
+  
+  <!-- Form Progress Indicator -->
+  <div class="form-progress" ng-if="c.formConfig.sections.length > 1">
+    <div class="progress">
+      <div class="progress-bar" 
+           role="progressbar" 
+           style="width: {{(c.currentSection + 1) / c.formConfig.sections.length * 100}}%">
+        Step {{c.currentSection + 1}} of {{c.formConfig.sections.length}}
+      </div>
+    </div>
+  </div>
+  
+  <!-- Error Summary -->
+  <div class="alert alert-danger" ng-if="c.error">
+    <h4><i class="fa fa-exclamation-triangle"></i> Error</h4>
+    {{c.error}}
+  </div>
+  
+  <!-- Success Message -->
+  <div class="alert alert-success" ng-if="c.successMessage">
+    <h4><i class="fa fa-check-circle"></i> Success</h4>
+    {{c.successMessage}}
+  </div>
+  
+  <!-- Main Form -->
+  <form name="mainForm" novalidate class="form-horizontal">
+    
+    <!-- Dynamic Sections -->
+    <div ng-repeat="section in c.formConfig.sections" 
+         ng-show="c.currentSection === $index || !c.options.multi_step">
+      
+      <!-- Section Header -->
+      <div class="form-section-header" ng-if="section.title">
+        <h3>{{section.title}}</h3>
+        <p class="text-muted" ng-if="section.description">{{section.description}}</p>
+        <hr>
+      </div>
+      
+      <!-- Section Fields -->
+      <div ng-repeat="field in section.fields" 
+           ng-if="c.isFieldVisible(field.name)"
+           class="form-group"
+           ng-class="{
+             'has-error': c.formErrors[field.name] && c.formErrors[field.name].length > 0,
+             'has-success': c.formTouched[field.name] && (!c.formErrors[field.name] || c.formErrors[field.name].length === 0)
+           }">
+        
+        <!-- Field Label -->
+        <label class="col-sm-3 control-label">
+          {{field.label}}
+          <span class="text-danger" ng-if="field.mandatory">*</span>
+        </label>
+        
+        <!-- Field Input Container -->
+        <div class="col-sm-9">
+          
+          <!-- String/Text Input -->
+          <input ng-if="field.type === 'string' && !field.multiline" 
+                 type="{{field.subtype || 'text'}}" 
+                 class="form-control" 
+                 ng-model="c.formData[field.name]"
+                 ng-readonly="c.isFieldReadonly(field.name)"
+                 ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                 ng-required="field.mandatory"
+                 placeholder="{{field.placeholder}}"
+                 maxlength="{{field.max_length}}">
+          
+          <!-- Textarea -->
+          <textarea ng-if="field.type === 'string' && field.multiline" 
+                    class="form-control" 
+                    rows="{{field.rows || 4}}"
+                    ng-model="c.formData[field.name]"
+                    ng-readonly="c.isFieldReadonly(field.name)"
+                    ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                    ng-required="field.mandatory"
+                    placeholder="{{field.placeholder}}"
+                    maxlength="{{field.max_length}}"></textarea>
+          
+          <!-- Number Input -->
+          <input ng-if="field.type === 'integer' || field.type === 'decimal'" 
+                 type="number" 
+                 class="form-control" 
+                 ng-model="c.formData[field.name]"
+                 ng-readonly="c.isFieldReadonly(field.name)"
+                 ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                 ng-required="field.mandatory"
+                 step="{{field.type === 'decimal' ? '0.01' : '1'}}"
+                 min="{{field.min_value}}"
+                 max="{{field.max_value}}">
+          
+          <!-- Email Input -->
+          <input ng-if="field.type === 'email'" 
+                 type="email" 
+                 class="form-control" 
+                 ng-model="c.formData[field.name]"
+                 ng-readonly="c.isFieldReadonly(field.name)"
+                 ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                 ng-required="field.mandatory"
+                 placeholder="{{field.placeholder}}">
+          
+          <!-- Phone Input -->
+          <input ng-if="field.type === 'phone'" 
+                 type="tel" 
+                 class="form-control" 
+                 ng-model="c.formData[field.name]"
+                 ng-readonly="c.isFieldReadonly(field.name)"
+                 ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                 ng-required="field.mandatory"
+                 placeholder="{{field.placeholder}}">
+          
+          <!-- Date Input -->
+          <div ng-if="field.type === 'date'" class="input-group">
+            <input type="text" 
+                   class="form-control" 
+                   uib-datepicker-popup="{{field.date_format || 'yyyy-MM-dd'}}"
+                   ng-model="c.formData[field.name]"
+                   ng-readonly="c.isFieldReadonly(field.name)"
+                   ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                   ng-required="field.mandatory"
+                   is-open="field.datePickerOpen">
+            <span class="input-group-btn">
+              <button type="button" 
+                      class="btn btn-default" 
+                      ng-click="field.datePickerOpen = true"
+                      ng-disabled="c.isFieldReadonly(field.name)">
+                <i class="fa fa-calendar"></i>
+              </button>
+            </span>
+          </div>
+          
+          <!-- Choice/Select -->
+          <select ng-if="field.type === 'choice'" 
+                  class="form-control"
+                  ng-model="c.formData[field.name]"
+                  ng-disabled="c.isFieldReadonly(field.name)"
+                  ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                  ng-required="field.mandatory">
+            <option value="">-- Select --</option>
+            <option ng-repeat="choice in field.choices" 
+                    value="{{choice.value}}">
+              {{choice.label}}
+            </option>
+          </select>
+          
+          <!-- Radio Buttons -->
+          <div ng-if="field.type === 'radio'" class="radio-group">
+            <div class="radio" ng-repeat="choice in field.choices">
+              <label>
+                <input type="radio" 
+                       ng-model="c.formData[field.name]" 
+                       value="{{choice.value}}"
+                       ng-disabled="c.isFieldReadonly(field.name)"
+                       ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                       ng-required="field.mandatory">
+                {{choice.label}}
+              </label>
+            </div>
+          </div>
+          
+          <!-- Checkbox Group -->
+          <div ng-if="field.type === 'checkbox_group'" class="checkbox-group">
+            <div class="checkbox" ng-repeat="choice in field.choices">
+              <label>
+                <input type="checkbox" 
+                       ng-model="c.formData[field.name][choice.value]"
+                       ng-disabled="c.isFieldReadonly(field.name)"
+                       ng-blur="c.validateField(field.name); c.formTouched[field.name] = true">
+                {{choice.label}}
+              </label>
+            </div>
+          </div>
+          
+          <!-- Boolean Checkbox -->
+          <div ng-if="field.type === 'boolean'" class="checkbox">
+            <label>
+              <input type="checkbox" 
+                     ng-model="c.formData[field.name]"
+                     ng-disabled="c.isFieldReadonly(field.name)"
+                     ng-blur="c.validateField(field.name); c.formTouched[field.name] = true">
+              {{field.checkbox_label || 'Yes'}}
+            </label>
+          </div>
+          
+          <!-- Reference Field with Search -->
+          <div ng-if="field.type === 'reference'" class="reference-field">
+            <div class="input-group">
+              <input type="text" 
+                     class="form-control"
+                     ng-model="c.formData[field.name + '_display']"
+                     ng-readonly="c.isFieldReadonly(field.name)"
+                     ng-blur="c.validateField(field.name); c.formTouched[field.name] = true"
+                     ng-required="field.mandatory"
+                     placeholder="Type to search..."
+                     uib-typeahead="item.display_value for item in c.searchReference(field, $viewValue)"
+                     typeahead-on-select="c.formData[field.name] = $item.sys_id; c.loadReferenceDisplay(field)"
+                     typeahead-min-length="2"
+                     typeahead-loading="c.loadingReference">
+              
+              <span class="input-group-btn" ng-if="!c.isFieldReadonly(field.name)">
+                <button class="btn btn-default" 
+                        type="button" 
+                        ng-click="c.clearReference(field.name)">
+                  <i class="fa fa-times"></i>
+                </button>
+              </span>
+            </div>
+            
+            <small class="form-text text-muted" ng-if="field.reference_hint">
+              {{field.reference_hint}}
+            </small>
+          </div>
+          
+          <!-- File Upload -->
+          <div ng-if="field.type === 'file'" class="file-upload">
+            <input type="file" 
+                   class="form-control-file"
+                   ng-disabled="c.isFieldReadonly(field.name)"
+                   ng-required="field.mandatory"
+                   accept="{{field.accept}}"
+                   multiple="{{field.multiple}}">
+            <small class="form-text text-muted" ng-if="field.file_hint">
+              {{field.file_hint}}
+            </small>
+          </div>
+          
+          <!-- Field Validation Errors -->
+          <div class="help-block" ng-if="c.formErrors[field.name] && c.formErrors[field.name].length > 0">
+            <div ng-repeat="error in c.formErrors[field.name]" class="text-danger">
+              <i class="fa fa-exclamation-circle"></i> {{error}}
+            </div>
+          </div>
+          
+          <!-- Field Help Text -->
+          <div class="help-block" ng-if="field.help_text">
+            <small class="text-muted">
+              <i class="fa fa-info-circle"></i> {{field.help_text}}
+            </small>
+          </div>
+          
+          <!-- Field Character Counter -->
+          <div class="help-block" ng-if="field.max_length && c.formData[field.name]">
+            <small class="text-muted pull-right">
+              {{c.formData[field.name].length}} / {{field.max_length}}
+            </small>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    
+    <!-- Form Navigation (Multi-step) -->
+    <div class="form-navigation" ng-if="c.formConfig.sections.length > 1">
+      <hr>
+      <div class="row">
+        <div class="col-sm-6">
+          <button type="button" 
+                  class="btn btn-default"
+                  ng-click="c.previousSection()"
+                  ng-if="c.currentSection > 0">
+            <i class="fa fa-arrow-left"></i> Previous
+          </button>
+        </div>
+        <div class="col-sm-6 text-right">
+          <button type="button" 
+                  class="btn btn-primary"
+                  ng-click="c.nextSection()"
+                  ng-if="c.currentSection < c.formConfig.sections.length - 1">
+            Next <i class="fa fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <hr>
+      <div class="row">
+        <div class="col-sm-6">
+          <button type="button" 
+                  class="btn btn-default"
+                  ng-click="c.resetForm()"
+                  ng-if="c.options.show_reset === 'true'">
+            <i class="fa fa-refresh"></i> Reset
+          </button>
+          
+          <button type="button" 
+                  class="btn btn-default"
+                  ng-click="c.saveAsDraft()"
+                  ng-if="c.options.allow_draft === 'true'">
+            <i class="fa fa-save"></i> Save as Draft
+          </button>
+        </div>
+        
+        <div class="col-sm-6 text-right">
+          <button type="button" 
+                  class="btn btn-default"
+                  ng-click="c.cancel()"
+                  ng-if="c.options.show_cancel === 'true'">
+            Cancel
+          </button>
+          
+          <button type="submit" 
+                  class="btn btn-primary"
+                  ng-click="c.submitForm()"
+                  ng-disabled="c.isSubmitting || mainForm.$invalid">
+            <i class="fa fa-spinner fa-spin" ng-if="c.isSubmitting"></i>
+            <i class="fa fa-check" ng-if="!c.isSubmitting"></i>
+            {{c.options.submit_label || 'Submit'}}
+          </button>
+        </div>
+      </div>
+    </div>
+    
+  </form>
+  
+</div>

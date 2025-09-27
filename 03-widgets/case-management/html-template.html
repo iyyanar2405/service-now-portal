@@ -1,0 +1,674 @@
+/**
+ * ============================================================================
+ * CASE MANAGEMENT WIDGET - HTML TEMPLATE
+ * ============================================================================
+ * 
+ * This is the HTML template for the Case Management widget
+ * Provides complete case lifecycle management for Service Portal
+ * 
+ * HOW TO USE:
+ * 1. Navigate to: Service Portal > Widgets
+ * 2. Create new widget with ID: case_management
+ * 3. Paste this code in the "HTML template" field
+ * 4. Click "Update"
+ */
+
+<div class="case-management-container">
+  <!-- Widget Header -->
+  <div class="case-header">
+    <div class="header-content">
+      <div class="header-title">
+        <h2 class="main-title">
+          <i class="fa fa-briefcase"></i>
+          Case Management
+        </h2>
+        <p class="subtitle">Create, track, and manage your service requests and incidents</p>
+      </div>
+      
+      <div class="header-actions">
+        <div class="view-toggle">
+          <button class="btn btn-sm toggle-btn" 
+                  ng-class="{'active': c.currentView === 'list'}"
+                  ng-click="c.setView('list')"
+                  title="List View">
+            <i class="fa fa-list"></i>
+          </button>
+          <button class="btn btn-sm toggle-btn" 
+                  ng-class="{'active': c.currentView === 'grid'}"
+                  ng-click="c.setView('grid')"
+                  title="Grid View">
+            <i class="fa fa-th"></i>
+          </button>
+          <button class="btn btn-sm toggle-btn" 
+                  ng-class="{'active': c.currentView === 'kanban'}"
+                  ng-click="c.setView('kanban')"
+                  title="Kanban Board">
+            <i class="fa fa-columns"></i>
+          </button>
+        </div>
+        
+        <button class="btn btn-primary create-case-btn" 
+                ng-click="c.showCreateDialog()"
+                title="Create New Case">
+          <i class="fa fa-plus"></i>
+          New Case
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search Bar -->
+  <div class="case-filters">
+    <div class="filter-row">
+      <!-- Search Input -->
+      <div class="search-container">
+        <div class="search-input-group">
+          <i class="fa fa-search search-icon"></i>
+          <input type="text" 
+                 class="form-control search-input" 
+                 ng-model="c.searchQuery"
+                 ng-change="c.performSearch()"
+                 placeholder="Search cases by number, description, or contact..."
+                 ng-keyup="c.onSearchKeyUp($event)">
+          <button class="clear-search" 
+                  ng-if="c.searchQuery" 
+                  ng-click="c.clearSearch()"
+                  title="Clear Search">
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Dropdowns -->
+      <div class="filter-dropdowns">
+        <div class="filter-group">
+          <label>Status</label>
+          <select class="form-control filter-select" 
+                  ng-model="c.filters.state" 
+                  ng-change="c.applyFilters()">
+            <option value="">All Status</option>
+            <option value="1">New</option>
+            <option value="2">In Progress</option>
+            <option value="3">On Hold</option>
+            <option value="6">Resolved</option>
+            <option value="7">Closed</option>
+            <option value="8">Canceled</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Priority</label>
+          <select class="form-control filter-select" 
+                  ng-model="c.filters.priority" 
+                  ng-change="c.applyFilters()">
+            <option value="">All Priorities</option>
+            <option value="1">Critical</option>
+            <option value="2">High</option>
+            <option value="3">Moderate</option>
+            <option value="4">Low</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Category</label>
+          <select class="form-control filter-select" 
+                  ng-model="c.filters.category" 
+                  ng-change="c.applyFilters()">
+            <option value="">All Categories</option>
+            <option ng-repeat="cat in c.categories" 
+                    value="{{cat.sys_id}}">{{cat.name}}</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Assigned To</label>
+          <select class="form-control filter-select" 
+                  ng-model="c.filters.assigned_to" 
+                  ng-change="c.applyFilters()">
+            <option value="">All Assignees</option>
+            <option value="me">My Cases</option>
+            <option value="unassigned">Unassigned</option>
+            <option ng-repeat="agent in c.agents" 
+                    value="{{agent.sys_id}}">{{agent.name}}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Advanced Filters Toggle -->
+      <div class="advanced-filters-toggle">
+        <button class="btn btn-sm btn-outline-secondary" 
+                ng-click="c.toggleAdvancedFilters()"
+                ng-class="{'active': c.showAdvancedFilters}">
+          <i class="fa fa-filter"></i>
+          Advanced Filters
+          <i class="fa fa-chevron-down" ng-class="{'rotate': c.showAdvancedFilters}"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Advanced Filters Panel -->
+    <div class="advanced-filters-panel" 
+         ng-if="c.showAdvancedFilters"
+         ng-animate-children>
+      <div class="advanced-filter-row">
+        <div class="filter-group">
+          <label>Created Date Range</label>
+          <div class="date-range">
+            <input type="date" 
+                   class="form-control" 
+                   ng-model="c.filters.created_from"
+                   ng-change="c.applyFilters()"
+                   placeholder="From">
+            <span class="date-separator">to</span>
+            <input type="date" 
+                   class="form-control" 
+                   ng-model="c.filters.created_to"
+                   ng-change="c.applyFilters()"
+                   placeholder="To">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>SLA Status</label>
+          <select class="form-control filter-select" 
+                  ng-model="c.filters.sla_status" 
+                  ng-change="c.applyFilters()">
+            <option value="">All SLA Status</option>
+            <option value="on_time">On Time</option>
+            <option value="at_risk">At Risk</option>
+            <option value="breached">Breached</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Customer</label>
+          <input type="text" 
+                 class="form-control" 
+                 ng-model="c.filters.caller_id"
+                 ng-change="c.applyFilters()"
+                 placeholder="Search customer..."
+                 uib-typeahead="customer as customer.name for customer in c.searchCustomers($viewValue)"
+                 typeahead-loading="c.loadingCustomers">
+        </div>
+
+        <div class="filter-actions">
+          <button class="btn btn-sm btn-outline-primary" 
+                  ng-click="c.saveFilterPreset()">
+            <i class="fa fa-bookmark"></i>
+            Save Filter
+          </button>
+          <button class="btn btn-sm btn-outline-secondary" 
+                  ng-click="c.clearAllFilters()">
+            <i class="fa fa-refresh"></i>
+            Clear All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cases Summary Dashboard -->
+  <div class="cases-summary" ng-if="c.showSummary">
+    <div class="summary-cards">
+      <div class="summary-card new-cases">
+        <div class="card-icon">
+          <i class="fa fa-plus-circle"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-number">{{c.summary.new_cases}}</h3>
+          <p class="card-label">New Cases</p>
+          <span class="card-change" ng-class="c.summary.new_trend">
+            <i class="fa fa-arrow-up" ng-if="c.summary.new_trend === 'up'"></i>
+            <i class="fa fa-arrow-down" ng-if="c.summary.new_trend === 'down'"></i>
+            {{c.summary.new_change}}%
+          </span>
+        </div>
+      </div>
+
+      <div class="summary-card in-progress-cases">
+        <div class="card-icon">
+          <i class="fa fa-cog fa-spin"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-number">{{c.summary.in_progress_cases}}</h3>
+          <p class="card-label">In Progress</p>
+          <span class="card-change" ng-class="c.summary.progress_trend">
+            <i class="fa fa-arrow-up" ng-if="c.summary.progress_trend === 'up'"></i>
+            <i class="fa fa-arrow-down" ng-if="c.summary.progress_trend === 'down'"></i>
+            {{c.summary.progress_change}}%
+          </span>
+        </div>
+      </div>
+
+      <div class="summary-card overdue-cases">
+        <div class="card-icon">
+          <i class="fa fa-exclamation-triangle"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-number">{{c.summary.overdue_cases}}</h3>
+          <p class="card-label">Overdue</p>
+          <span class="card-change" ng-class="c.summary.overdue_trend">
+            <i class="fa fa-arrow-up" ng-if="c.summary.overdue_trend === 'up'"></i>
+            <i class="fa fa-arrow-down" ng-if="c.summary.overdue_trend === 'down'"></i>
+            {{c.summary.overdue_change}}%
+          </span>
+        </div>
+      </div>
+
+      <div class="summary-card resolved-cases">
+        <div class="card-icon">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <div class="card-content">
+          <h3 class="card-number">{{c.summary.resolved_cases}}</h3>
+          <p class="card-label">Resolved Today</p>
+          <span class="card-change" ng-class="c.summary.resolved_trend">
+            <i class="fa fa-arrow-up" ng-if="c.summary.resolved_trend === 'up'"></i>
+            <i class="fa fa-arrow-down" ng-if="c.summary.resolved_trend === 'down'"></i>
+            {{c.summary.resolved_change}}%
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cases Display Area -->
+  <div class="cases-content">
+    <!-- Loading Indicator -->
+    <div class="loading-indicator" ng-if="c.isLoading">
+      <div class="loading-spinner">
+        <i class="fa fa-spinner fa-spin fa-2x"></i>
+        <p>Loading cases...</p>
+      </div>
+    </div>
+
+    <!-- No Cases Message -->
+    <div class="no-cases-message" ng-if="!c.isLoading && c.cases.length === 0">
+      <div class="no-cases-content">
+        <i class="fa fa-briefcase fa-3x"></i>
+        <h3>No Cases Found</h3>
+        <p ng-if="c.hasActiveFilters()">
+          No cases match your current filters. Try adjusting your search criteria.
+        </p>
+        <p ng-if="!c.hasActiveFilters()">
+          You don't have any cases yet. Create your first case to get started.
+        </p>
+        <button class="btn btn-primary" 
+                ng-click="c.showCreateDialog()">
+          <i class="fa fa-plus"></i>
+          Create First Case
+        </button>
+      </div>
+    </div>
+
+    <!-- List View -->
+    <div class="cases-list-view" 
+         ng-if="!c.isLoading && c.cases.length > 0 && c.currentView === 'list'">
+      <div class="list-header">
+        <div class="sort-controls">
+          <label>Sort by:</label>
+          <select class="form-control sort-select" 
+                  ng-model="c.sortBy" 
+                  ng-change="c.sortCases()">
+            <option value="number">Case Number</option>
+            <option value="priority">Priority</option>
+            <option value="state">Status</option>
+            <option value="created_on">Created Date</option>
+            <option value="due_date">Due Date</option>
+            <option value="assigned_to">Assigned To</option>
+          </select>
+          <button class="btn btn-sm sort-direction" 
+                  ng-click="c.toggleSortDirection()"
+                  title="Toggle Sort Direction">
+            <i class="fa fa-sort-amount-{{c.sortDesc ? 'desc' : 'asc'}}"></i>
+          </button>
+        </div>
+        
+        <div class="list-actions">
+          <button class="btn btn-sm btn-outline-secondary"
+                  ng-click="c.exportCases()"
+                  title="Export to CSV">
+            <i class="fa fa-download"></i>
+            Export
+          </button>
+          <button class="btn btn-sm btn-outline-secondary"
+                  ng-click="c.bulkActions()"
+                  ng-disabled="c.selectedCases.length === 0"
+                  title="Bulk Actions">
+            <i class="fa fa-cogs"></i>
+            Bulk Actions ({{c.selectedCases.length}})
+          </button>
+        </div>
+      </div>
+
+      <div class="cases-table-container">
+        <table class="table cases-table">
+          <thead>
+            <tr>
+              <th class="select-column">
+                <input type="checkbox" 
+                       ng-model="c.selectAll" 
+                       ng-change="c.toggleSelectAll()">
+              </th>
+              <th class="case-number-column">Case #</th>
+              <th class="priority-column">Priority</th>
+              <th class="status-column">Status</th>
+              <th class="subject-column">Subject</th>
+              <th class="customer-column">Customer</th>
+              <th class="assigned-column">Assigned To</th>
+              <th class="due-date-column">Due Date</th>
+              <th class="actions-column">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="case in c.cases | orderBy:c.sortBy:c.sortDesc" 
+                class="case-row"
+                ng-class="{'selected': case.selected, 'overdue': c.isOverdue(case)}">
+              
+              <td class="select-cell">
+                <input type="checkbox" 
+                       ng-model="case.selected"
+                       ng-change="c.updateSelectedCases()">
+              </td>
+              
+              <td class="case-number-cell">
+                <a href="#" 
+                   ng-click="c.openCase(case)" 
+                   class="case-number-link">
+                  {{case.number}}
+                </a>
+                <div class="case-labels" ng-if="case.labels.length > 0">
+                  <span class="label label-sm" 
+                        ng-repeat="label in case.labels"
+                        ng-style="{'background-color': label.color}">
+                    {{label.name}}
+                  </span>
+                </div>
+              </td>
+              
+              <td class="priority-cell">
+                <span class="priority-badge priority-{{case.priority}}">
+                  <i class="fa fa-flag"></i>
+                  {{c.getPriorityLabel(case.priority)}}
+                </span>
+              </td>
+              
+              <td class="status-cell">
+                <span class="status-badge status-{{case.state}}">
+                  {{c.getStateLabel(case.state)}}
+                </span>
+              </td>
+              
+              <td class="subject-cell">
+                <div class="case-subject">
+                  <span class="subject-text">{{case.short_description}}</span>
+                  <div class="case-meta">
+                    <span class="case-category" ng-if="case.category">
+                      <i class="fa fa-tag"></i>
+                      {{case.category}}
+                    </span>
+                    <span class="sla-indicator" 
+                          ng-if="case.sla_status"
+                          ng-class="'sla-' + case.sla_status">
+                      <i class="fa fa-clock-o"></i>
+                      {{c.getSLALabel(case.sla_status)}}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              
+              <td class="customer-cell">
+                <div class="customer-info">
+                  <span class="customer-name">{{case.caller_id_display}}</span>
+                  <span class="customer-company" ng-if="case.company">{{case.company}}</span>
+                </div>
+              </td>
+              
+              <td class="assigned-cell">
+                <div class="assignee-info" ng-if="case.assigned_to">
+                  <img class="assignee-avatar" 
+                       ng-src="{{case.assigned_to_avatar}}" 
+                       alt="{{case.assigned_to_display}}">
+                  <span class="assignee-name">{{case.assigned_to_display}}</span>
+                </div>
+                <span class="unassigned" ng-if="!case.assigned_to">Unassigned</span>
+              </td>
+              
+              <td class="due-date-cell">
+                <span class="due-date" 
+                      ng-class="{'overdue': c.isOverdue(case), 'due-soon': c.isDueSoon(case)}">
+                  {{case.due_date | date:'MMM dd, yyyy HH:mm'}}
+                </span>
+                <div class="time-remaining" ng-if="case.due_date">
+                  {{c.getTimeRemaining(case.due_date)}}
+                </div>
+              </td>
+              
+              <td class="actions-cell">
+                <div class="case-actions">
+                  <button class="btn btn-sm btn-outline-primary" 
+                          ng-click="c.openCase(case)"
+                          title="View Case">
+                    <i class="fa fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-secondary" 
+                          ng-click="c.editCase(case)"
+                          title="Edit Case">
+                    <i class="fa fa-edit"></i>
+                  </button>
+                  <div class="dropdown case-actions-dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" 
+                            type="button" 
+                            data-toggle="dropdown"
+                            title="More Actions">
+                      <i class="fa fa-ellipsis-h"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><a href="#" ng-click="c.assignCase(case)">
+                        <i class="fa fa-user"></i> Assign
+                      </a></li>
+                      <li><a href="#" ng-click="c.escalateCase(case)">
+                        <i class="fa fa-level-up"></i> Escalate
+                      </a></li>
+                      <li><a href="#" ng-click="c.duplicateCase(case)">
+                        <i class="fa fa-copy"></i> Duplicate
+                      </a></li>
+                      <li class="divider"></li>
+                      <li><a href="#" ng-click="c.closeCase(case)">
+                        <i class="fa fa-check"></i> Close
+                      </a></li>
+                    </ul>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Grid View -->
+    <div class="cases-grid-view" 
+         ng-if="!c.isLoading && c.cases.length > 0 && c.currentView === 'grid'">
+      <div class="cases-grid">
+        <div class="case-card" 
+             ng-repeat="case in c.cases | orderBy:c.sortBy:c.sortDesc"
+             ng-class="{'selected': case.selected, 'overdue': c.isOverdue(case)}">
+          
+          <div class="case-card-header">
+            <div class="case-header-left">
+              <input type="checkbox" 
+                     ng-model="case.selected"
+                     ng-change="c.updateSelectedCases()"
+                     class="case-checkbox">
+              <span class="case-number">{{case.number}}</span>
+            </div>
+            <div class="case-header-right">
+              <span class="priority-badge priority-{{case.priority}}">
+                {{c.getPriorityLabel(case.priority)}}
+              </span>
+            </div>
+          </div>
+          
+          <div class="case-card-body">
+            <h4 class="case-title">
+              <a href="#" ng-click="c.openCase(case)">{{case.short_description}}</a>
+            </h4>
+            
+            <div class="case-details">
+              <div class="case-detail-row">
+                <span class="detail-label">Status:</span>
+                <span class="status-badge status-{{case.state}}">
+                  {{c.getStateLabel(case.state)}}
+                </span>
+              </div>
+              
+              <div class="case-detail-row">
+                <span class="detail-label">Customer:</span>
+                <span class="detail-value">{{case.caller_id_display}}</span>
+              </div>
+              
+              <div class="case-detail-row" ng-if="case.assigned_to">
+                <span class="detail-label">Assigned:</span>
+                <span class="detail-value">{{case.assigned_to_display}}</span>
+              </div>
+              
+              <div class="case-detail-row" ng-if="case.due_date">
+                <span class="detail-label">Due:</span>
+                <span class="detail-value due-date" 
+                      ng-class="{'overdue': c.isOverdue(case), 'due-soon': c.isDueSoon(case)}">
+                  {{case.due_date | date:'MMM dd, yyyy'}}
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="case-card-footer">
+            <div class="case-labels" ng-if="case.labels.length > 0">
+              <span class="label label-sm" 
+                    ng-repeat="label in case.labels"
+                    ng-style="{'background-color': label.color}">
+                {{label.name}}
+              </span>
+            </div>
+            
+            <div class="case-actions">
+              <button class="btn btn-sm btn-outline-primary" 
+                      ng-click="c.openCase(case)">
+                <i class="fa fa-eye"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-secondary" 
+                      ng-click="c.editCase(case)">
+                <i class="fa fa-edit"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kanban View -->
+    <div class="cases-kanban-view" 
+         ng-if="!c.isLoading && c.cases.length > 0 && c.currentView === 'kanban'">
+      <div class="kanban-board">
+        <div class="kanban-column" ng-repeat="column in c.kanbanColumns">
+          <div class="kanban-header">
+            <h3 class="column-title">{{column.title}}</h3>
+            <span class="column-count">{{c.getCasesForColumn(column.state).length}}</span>
+          </div>
+          
+          <div class="kanban-cards" 
+               ui-sortable="c.sortableOptions" 
+               ng-model="c.getCasesForColumn(column.state)">
+            <div class="kanban-card" 
+                 ng-repeat="case in c.getCasesForColumn(column.state)"
+                 ng-class="{'overdue': c.isOverdue(case)}">
+              
+              <div class="kanban-card-header">
+                <span class="case-number">{{case.number}}</span>
+                <span class="priority-badge priority-{{case.priority}}">
+                  {{c.getPriorityLabel(case.priority)}}
+                </span>
+              </div>
+              
+              <div class="kanban-card-body">
+                <h4 class="case-title">
+                  <a href="#" ng-click="c.openCase(case)">{{case.short_description}}</a>
+                </h4>
+                
+                <div class="case-info">
+                  <div class="customer-info">
+                    <i class="fa fa-user"></i>
+                    {{case.caller_id_display}}
+                  </div>
+                  
+                  <div class="assignee-info" ng-if="case.assigned_to">
+                    <i class="fa fa-user-o"></i>
+                    {{case.assigned_to_display}}
+                  </div>
+                  
+                  <div class="due-date-info" ng-if="case.due_date">
+                    <i class="fa fa-clock-o"></i>
+                    <span ng-class="{'overdue': c.isOverdue(case), 'due-soon': c.isDueSoon(case)}">
+                      {{case.due_date | date:'MMM dd'}}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="kanban-card-footer">
+                <div class="case-labels" ng-if="case.labels.length > 0">
+                  <span class="label label-xs" 
+                        ng-repeat="label in case.labels | limitTo:2"
+                        ng-style="{'background-color': label.color}">
+                    {{label.name}}
+                  </span>
+                </div>
+                
+                <div class="card-actions">
+                  <button class="btn btn-xs btn-outline-secondary" 
+                          ng-click="c.openCase(case)">
+                    <i class="fa fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-container" ng-if="c.totalPages > 1">
+    <nav class="pagination-nav">
+      <ul class="pagination">
+        <li class="page-item" ng-class="{'disabled': c.currentPage === 1}">
+          <a class="page-link" href="#" ng-click="c.goToPage(c.currentPage - 1)">
+            <i class="fa fa-chevron-left"></i>
+          </a>
+        </li>
+        
+        <li class="page-item" 
+            ng-repeat="page in c.getPageNumbers()" 
+            ng-class="{'active': page === c.currentPage}">
+          <a class="page-link" href="#" ng-click="c.goToPage(page)">{{page}}</a>
+        </li>
+        
+        <li class="page-item" ng-class="{'disabled': c.currentPage === c.totalPages}">
+          <a class="page-link" href="#" ng-click="c.goToPage(c.currentPage + 1)">
+            <i class="fa fa-chevron-right"></i>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="pagination-info">
+        Showing {{c.getStartRecord()}} to {{c.getEndRecord()}} of {{c.totalCases}} cases
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- Case Creation/Edit Modal would be included here -->
+<!-- Quick Actions Sidebar would be included here -->
+<!-- Bulk Actions Modal would be included here -->
