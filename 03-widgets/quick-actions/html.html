@@ -1,0 +1,519 @@
+<!--
+============================================================================
+QUICK ACTIONS WIDGET - HTML TEMPLATE
+============================================================================
+
+This is the HTML template for the Quick Actions widget
+Provides instant access to common ServiceNow operations
+
+HOW TO USE:
+1. Navigate to: Service Portal > Widgets
+2. Find the widget with ID: quick_actions
+3. Paste this code in the "Template" field
+4. Click "Update"
+-->
+
+<div class="quick-actions-widget" ng-controller="QuickActionsController">
+  <!-- Quick Actions Container -->
+  <div class="quick-actions-container">
+    
+    <!-- Header Section -->
+    <div class="actions-header">
+      <div class="header-content">
+        <div class="header-title">
+          <h2 class="main-title">
+            <i class="fa fa-bolt"></i>
+            Quick Actions
+          </h2>
+          <p class="subtitle">Instant access to common tasks and operations</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-outline-secondary customize-btn"
+                  ng-click="openCustomization()"
+                  data-toggle="tooltip" 
+                  title="Customize quick actions">
+            <i class="fa fa-cog"></i>
+            Customize
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Grid -->
+    <div class="actions-content">
+      
+      <!-- Primary Actions -->
+      <div class="action-section" ng-show="data.primaryActions.length > 0">
+        <h3 class="section-title">
+          <i class="fa fa-star"></i>
+          Primary Actions
+        </h3>
+        <div class="actions-grid primary-grid">
+          <div class="action-card primary-action"
+               ng-repeat="action in data.primaryActions track by action.id"
+               ng-click="executeAction(action)"
+               ng-class="{'disabled': action.disabled, 'loading': action.loading}">
+            
+            <div class="action-icon">
+              <i class="fa" ng-class="action.icon" ng-show="!action.loading"></i>
+              <i class="fa fa-spinner fa-spin" ng-show="action.loading"></i>
+            </div>
+            
+            <div class="action-content">
+              <h4 class="action-title">{{action.title}}</h4>
+              <p class="action-description">{{action.description}}</p>
+            </div>
+            
+            <div class="action-badge" ng-show="action.count">
+              <span class="badge">{{action.count}}</span>
+            </div>
+            
+            <div class="action-status" ng-show="action.status">
+              <i class="fa fa-check-circle text-success" ng-show="action.status === 'success'"></i>
+              <i class="fa fa-exclamation-triangle text-warning" ng-show="action.status === 'warning'"></i>
+              <i class="fa fa-times-circle text-danger" ng-show="action.status === 'error'"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Management Actions -->
+      <div class="action-section" ng-show="data.caseActions.length > 0">
+        <h3 class="section-title">
+          <i class="fa fa-briefcase"></i>
+          Case Management
+        </h3>
+        <div class="actions-grid case-grid">
+          <div class="action-card case-action"
+               ng-repeat="action in data.caseActions track by action.id"
+               ng-click="executeAction(action)"
+               ng-class="{'disabled': action.disabled, 'loading': action.loading}">
+            
+            <div class="action-icon">
+              <i class="fa" ng-class="action.icon" ng-show="!action.loading"></i>
+              <i class="fa fa-spinner fa-spin" ng-show="action.loading"></i>
+            </div>
+            
+            <div class="action-content">
+              <h4 class="action-title">{{action.title}}</h4>
+              <p class="action-description">{{action.description}}</p>
+              <div class="action-meta" ng-show="action.meta">
+                <span class="meta-item" ng-repeat="(key, value) in action.meta">
+                  <strong>{{key}}:</strong> {{value}}
+                </span>
+              </div>
+            </div>
+            
+            <div class="action-arrow">
+              <i class="fa fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Knowledge Management Actions -->
+      <div class="action-section" ng-show="data.knowledgeActions.length > 0">
+        <h3 class="section-title">
+          <i class="fa fa-book"></i>
+          Knowledge Base
+        </h3>
+        <div class="actions-grid knowledge-grid">
+          <div class="action-card knowledge-action"
+               ng-repeat="action in data.knowledgeActions track by action.id"
+               ng-click="executeAction(action)"
+               ng-class="{'disabled': action.disabled, 'loading': action.loading}">
+            
+            <div class="action-icon">
+              <i class="fa" ng-class="action.icon" ng-show="!action.loading"></i>
+              <i class="fa fa-spinner fa-spin" ng-show="action.loading"></i>
+            </div>
+            
+            <div class="action-content">
+              <h4 class="action-title">{{action.title}}</h4>
+              <p class="action-description">{{action.description}}</p>
+            </div>
+            
+            <div class="action-stats" ng-show="action.stats">
+              <div class="stat-item" ng-repeat="stat in action.stats">
+                <span class="stat-value">{{stat.value}}</span>
+                <span class="stat-label">{{stat.label}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports & Analytics Actions -->
+      <div class="action-section" ng-show="data.reportActions.length > 0">
+        <h3 class="section-title">
+          <i class="fa fa-chart-bar"></i>
+          Reports & Analytics
+        </h3>
+        <div class="actions-grid report-grid">
+          <div class="action-card report-action"
+               ng-repeat="action in data.reportActions track by action.id"
+               ng-click="executeAction(action)"
+               ng-class="{'disabled': action.disabled, 'loading': action.loading}">
+            
+            <div class="action-icon">
+              <i class="fa" ng-class="action.icon" ng-show="!action.loading"></i>
+              <i class="fa fa-spinner fa-spin" ng-show="action.loading"></i>
+            </div>
+            
+            <div class="action-content">
+              <h4 class="action-title">{{action.title}}</h4>
+              <p class="action-description">{{action.description}}</p>
+            </div>
+            
+            <div class="action-preview" ng-show="action.preview">
+              <div class="preview-chart">
+                <canvas width="60" height="40" class="mini-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Administrative Actions -->
+      <div class="action-section" ng-show="data.adminActions.length > 0 && data.userCanAdmin">
+        <h3 class="section-title">
+          <i class="fa fa-cogs"></i>
+          Administration
+        </h3>
+        <div class="actions-grid admin-grid">
+          <div class="action-card admin-action"
+               ng-repeat="action in data.adminActions track by action.id"
+               ng-click="executeAction(action)"
+               ng-class="{'disabled': action.disabled, 'loading': action.loading}">
+            
+            <div class="action-icon">
+              <i class="fa" ng-class="action.icon" ng-show="!action.loading"></i>
+              <i class="fa fa-spinner fa-spin" ng-show="action.loading"></i>
+            </div>
+            
+            <div class="action-content">
+              <h4 class="action-title">{{action.title}}</h4>
+              <p class="action-description">{{action.description}}</p>
+            </div>
+            
+            <div class="action-warning" ng-show="action.requiresConfirmation">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- No Actions Message -->
+    <div class="no-actions-message" ng-show="!hasAnyActions()">
+      <div class="no-actions-content">
+        <i class="fa fa-bolt fa-3x"></i>
+        <h3>No Quick Actions Available</h3>
+        <p>Quick actions will appear here based on your permissions and role.</p>
+        <p>Contact your administrator if you need access to specific actions.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Action Modal -->
+  <div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fa" ng-class="selectedAction.icon"></i>
+            {{selectedAction.title}}
+          </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          
+          <!-- Action Form -->
+          <form name="actionForm" ng-show="selectedAction.requiresInput">
+            <div class="form-group" ng-repeat="field in selectedAction.inputFields">
+              
+              <!-- Text Input -->
+              <div ng-if="field.type === 'text'">
+                <label for="{{field.name}}">{{field.label}}</label>
+                <input type="text" 
+                       class="form-control" 
+                       id="{{field.name}}"
+                       name="{{field.name}}"
+                       ng-model="actionData[field.name]"
+                       ng-required="field.required"
+                       placeholder="{{field.placeholder}}">
+              </div>
+
+              <!-- Textarea -->
+              <div ng-if="field.type === 'textarea'">
+                <label for="{{field.name}}">{{field.label}}</label>
+                <textarea class="form-control" 
+                          id="{{field.name}}"
+                          name="{{field.name}}"
+                          ng-model="actionData[field.name]"
+                          ng-required="field.required"
+                          placeholder="{{field.placeholder}}"
+                          rows="{{field.rows || 3}}"></textarea>
+              </div>
+
+              <!-- Select -->
+              <div ng-if="field.type === 'select'">
+                <label for="{{field.name}}">{{field.label}}</label>
+                <select class="form-control" 
+                        id="{{field.name}}"
+                        name="{{field.name}}"
+                        ng-model="actionData[field.name]"
+                        ng-required="field.required">
+                  <option value="">Select {{field.label}}</option>
+                  <option ng-repeat="option in field.options" 
+                          value="{{option.value}}">{{option.label}}</option>
+                </select>
+              </div>
+
+              <!-- Date -->
+              <div ng-if="field.type === 'date'">
+                <label for="{{field.name}}">{{field.label}}</label>
+                <input type="date" 
+                       class="form-control" 
+                       id="{{field.name}}"
+                       name="{{field.name}}"
+                       ng-model="actionData[field.name]"
+                       ng-required="field.required">
+              </div>
+
+              <!-- Checkbox -->
+              <div ng-if="field.type === 'checkbox'">
+                <div class="form-check">
+                  <input type="checkbox" 
+                         class="form-check-input" 
+                         id="{{field.name}}"
+                         name="{{field.name}}"
+                         ng-model="actionData[field.name]">
+                  <label class="form-check-label" for="{{field.name}}">
+                    {{field.label}}
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </form>
+
+          <!-- Confirmation Message -->
+          <div class="confirmation-message" ng-show="selectedAction.requiresConfirmation && !selectedAction.requiresInput">
+            <div class="alert alert-warning">
+              <i class="fa fa-exclamation-triangle"></i>
+              <strong>Confirmation Required</strong>
+              <p>{{selectedAction.confirmationMessage || 'Are you sure you want to perform this action?'}}</p>
+            </div>
+          </div>
+
+          <!-- Action Result -->
+          <div class="action-result" ng-show="actionResult">
+            <div class="alert" 
+                 ng-class="{
+                   'alert-success': actionResult.success,
+                   'alert-danger': !actionResult.success
+                 }">
+              <i class="fa" 
+                 ng-class="{
+                   'fa-check-circle': actionResult.success,
+                   'fa-times-circle': !actionResult.success
+                 }"></i>
+              <strong>{{actionResult.success ? 'Success' : 'Error'}}</strong>
+              <p>{{actionResult.message}}</p>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            Cancel
+          </button>
+          <button type="button" 
+                  class="btn btn-primary" 
+                  ng-click="confirmAction()"
+                  ng-disabled="actionForm.$invalid || actionProcessing"
+                  ng-show="!actionResult">
+            <i class="fa fa-spinner fa-spin" ng-show="actionProcessing"></i>
+            <span ng-show="!actionProcessing">
+              {{selectedAction.requiresConfirmation ? 'Confirm' : 'Execute'}}
+            </span>
+            <span ng-show="actionProcessing">Processing...</span>
+          </button>
+          <button type="button" 
+                  class="btn btn-success" 
+                  data-dismiss="modal"
+                  ng-show="actionResult && actionResult.success">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customization Modal -->
+  <div class="modal fade" id="customizationModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fa fa-cog"></i>
+            Customize Quick Actions
+          </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          
+          <div class="customization-tabs">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active" 
+                   id="visibility-tab" 
+                   data-toggle="tab" 
+                   href="#visibility" 
+                   role="tab">
+                  Visibility
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" 
+                   id="order-tab" 
+                   data-toggle="tab" 
+                   href="#order" 
+                   role="tab">
+                  Order
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" 
+                   id="preferences-tab" 
+                   data-toggle="tab" 
+                   href="#preferences" 
+                   role="tab">
+                  Preferences
+                </a>
+              </li>
+            </ul>
+            
+            <div class="tab-content">
+              
+              <!-- Visibility Tab -->
+              <div class="tab-pane fade show active" 
+                   id="visibility" 
+                   role="tabpanel">
+                <div class="customization-section">
+                  <h6>Show/Hide Action Categories</h6>
+                  <div class="action-categories">
+                    <div class="form-check" ng-repeat="category in data.categories">
+                      <input type="checkbox" 
+                             class="form-check-input" 
+                             id="category_{{category.id}}"
+                             ng-model="customization.categories[category.id]">
+                      <label class="form-check-label" for="category_{{category.id}}">
+                        <i class="fa" ng-class="category.icon"></i>
+                        {{category.name}}
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Order Tab -->
+              <div class="tab-pane fade" 
+                   id="order" 
+                   role="tabpanel">
+                <div class="customization-section">
+                  <h6>Drag to Reorder Categories</h6>
+                  <div class="sortable-categories" ui-sortable="sortableOptions" ng-model="customization.categoryOrder">
+                    <div class="sortable-item" ng-repeat="categoryId in customization.categoryOrder">
+                      <div class="category-item">
+                        <i class="fa fa-grip-vertical handle"></i>
+                        <span class="category-name">{{getCategoryName(categoryId)}}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preferences Tab -->
+              <div class="tab-pane fade" 
+                   id="preferences" 
+                   role="tabpanel">
+                <div class="customization-section">
+                  <div class="form-group">
+                    <label>Actions per row</label>
+                    <select class="form-control" ng-model="customization.actionsPerRow">
+                      <option value="2">2 actions per row</option>
+                      <option value="3">3 actions per row</option>
+                      <option value="4">4 actions per row</option>
+                      <option value="auto">Auto (responsive)</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <div class="form-check">
+                      <input type="checkbox" 
+                             class="form-check-input" 
+                             id="showDescriptions"
+                             ng-model="customization.showDescriptions">
+                      <label class="form-check-label" for="showDescriptions">
+                        Show action descriptions
+                      </label>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <div class="form-check">
+                      <input type="checkbox" 
+                             class="form-check-input" 
+                             id="showCounts"
+                             ng-model="customization.showCounts">
+                      <label class="form-check-label" for="showCounts">
+                        Show badge counts
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            Cancel
+          </button>
+          <button type="button" class="btn btn-outline-warning" ng-click="resetCustomization()">
+            Reset to Default
+          </button>
+          <button type="button" class="btn btn-primary" ng-click="saveCustomization()">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" ng-show="data.loading">
+    <div class="loading-content">
+      <i class="fa fa-spinner fa-spin fa-2x"></i>
+      <p>Loading quick actions...</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Initialize tooltips -->
+<script>
+  $(function () {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+</script>
