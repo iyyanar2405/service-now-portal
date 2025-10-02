@@ -1,0 +1,712 @@
+/**
+ * ServiceNow Engagement Center - Print Styles
+ * 
+ * Optimized styles for print media that ensure documents are
+ * professional, readable, and well-formatted when printed.
+ * These styles hide non-essential elements and optimize layout.
+ * 
+ * @version 1.0
+ * @date 2024-12-19
+ */
+
+/* =================================================================
+   PRINT MEDIA QUERY
+   ================================================================= */
+
+@media print {
+  
+  /* =================================================================
+     RESET AND BASE STYLES
+     ================================================================= */
+  
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  
+  *,
+  *:before,
+  *:after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  /* =================================================================
+     PAGE SETUP
+     ================================================================= */
+  
+  @page {
+    size: A4;
+    margin: 2cm 1.5cm;
+  }
+  
+  html {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  body {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000 !important;
+    background: #fff !important;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* =================================================================
+     TYPOGRAPHY
+     ================================================================= */
+  
+  h1, .h1 {
+    font-size: 18pt;
+    font-weight: bold;
+    margin: 0 0 12pt 0;
+    page-break-after: avoid;
+  }
+  
+  h2, .h2 {
+    font-size: 16pt;
+    font-weight: bold;
+    margin: 16pt 0 8pt 0;
+    page-break-after: avoid;
+  }
+  
+  h3, .h3 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 12pt 0 6pt 0;
+    page-break-after: avoid;
+  }
+  
+  h4, .h4,
+  h5, .h5,
+  h6, .h6 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 8pt 0 4pt 0;
+    page-break-after: avoid;
+  }
+  
+  p {
+    margin: 0 0 8pt 0;
+    orphans: 3;
+    widows: 3;
+  }
+  
+  blockquote {
+    margin: 12pt 24pt;
+    font-style: italic;
+    border-left: 2pt solid #000;
+    padding-left: 12pt;
+  }
+  
+  /* =================================================================
+     LINKS
+     ================================================================= */
+  
+  a,
+  a:visited {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    font-style: italic;
+  }
+  
+  a[href^="javascript:"]:after,
+  a[href^="#"]:after,
+  a[href^="mailto:"]:after,
+  a[href^="tel:"]:after {
+    content: "";
+  }
+  
+  /* =================================================================
+     LAYOUT ELEMENTS TO HIDE
+     ================================================================= */
+  
+  .no-print,
+  .navbar,
+  .nav,
+  .breadcrumb,
+  .sidebar,
+  .footer,
+  .btn,
+  .btn-group,
+  .btn-toolbar,
+  .dropdown,
+  .modal,
+  .tooltip,
+  .popover,
+  .alert,
+  .badge,
+  .pagination,
+  .pager,
+  form,
+  .form-group,
+  .input-group,
+  .form-control,
+  .checkbox,
+  .radio,
+  input,
+  select,
+  textarea,
+  button,
+  .search-form,
+  .filter-controls,
+  .actions,
+  .toolbar,
+  #navigation,
+  #sidebar,
+  #header,
+  #footer,
+  .skip-link,
+  .screen-reader-only {
+    display: none !important;
+  }
+  
+  /* =================================================================
+     CONTAINERS AND LAYOUT
+     ================================================================= */
+  
+  .container,
+  .container-fluid {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .row {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .col,
+  [class*="col-"] {
+    width: auto !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* =================================================================
+     CARDS AND PANELS
+     ================================================================= */
+  
+  .card,
+  .panel {
+    border: 1pt solid #000 !important;
+    border-radius: 0 !important;
+    margin-bottom: 12pt;
+    page-break-inside: avoid;
+  }
+  
+  .card-header,
+  .panel-heading {
+    background: #f0f0f0 !important;
+    border-bottom: 1pt solid #000 !important;
+    padding: 8pt !important;
+    font-weight: bold;
+  }
+  
+  .card-body,
+  .card-text,
+  .panel-body {
+    padding: 8pt !important;
+  }
+  
+  .card-footer,
+  .panel-footer {
+    background: #f0f0f0 !important;
+    border-top: 1pt solid #000 !important;
+    padding: 6pt 8pt !important;
+    font-size: 10pt;
+  }
+  
+  /* =================================================================
+     TABLES
+     ================================================================= */
+  
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    border: 1pt solid #000 !important;
+    margin-bottom: 12pt;
+    page-break-inside: auto;
+  }
+  
+  thead {
+    display: table-header-group;
+  }
+  
+  tbody {
+    display: table-row-group;
+  }
+  
+  tfoot {
+    display: table-footer-group;
+  }
+  
+  th,
+  td {
+    border: 1pt solid #000 !important;
+    padding: 4pt 6pt !important;
+    text-align: left;
+    vertical-align: top;
+    page-break-inside: avoid;
+  }
+  
+  th {
+    background: #f0f0f0 !important;
+    font-weight: bold;
+    font-size: 11pt;
+  }
+  
+  td {
+    font-size: 10pt;
+  }
+  
+  /* Alternate row coloring for better readability */
+  tbody tr:nth-child(even) {
+    background: #f8f8f8 !important;
+  }
+  
+  /* =================================================================
+     LISTS
+     ================================================================= */
+  
+  ul,
+  ol {
+    margin: 0 0 8pt 0;
+    padding-left: 20pt;
+  }
+  
+  li {
+    margin-bottom: 2pt;
+    page-break-inside: avoid;
+  }
+  
+  ul ul,
+  ul ol,
+  ol ol,
+  ol ul {
+    margin: 2pt 0;
+  }
+  
+  /* Definition lists */
+  dl {
+    margin: 0 0 8pt 0;
+  }
+  
+  dt {
+    font-weight: bold;
+    margin-top: 4pt;
+  }
+  
+  dd {
+    margin: 2pt 0 0 20pt;
+  }
+  
+  /* =================================================================
+     IMAGES AND MEDIA
+     ================================================================= */
+  
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid;
+    border: 1pt solid #000;
+  }
+  
+  /* Hide decorative images */
+  img[alt=""],
+  img:not([alt]),
+  .logo,
+  .icon,
+  .avatar {
+    display: none !important;
+  }
+  
+  /* Show content images */
+  .content img,
+  .article img,
+  .case-details img,
+  .knowledge-article img {
+    display: block !important;
+    margin: 8pt 0;
+  }
+  
+  /* =================================================================
+     WIDGET-SPECIFIC PRINT STYLES
+     ================================================================= */
+  
+  /* Case Management Widget */
+  .case-management-widget {
+    page-break-inside: avoid;
+    margin-bottom: 16pt;
+  }
+  
+  .case-management-widget .widget-header {
+    background: #e0e0e0 !important;
+    border-bottom: 1pt solid #000 !important;
+    padding: 8pt !important;
+    font-weight: bold;
+    font-size: 14pt;
+  }
+  
+  .case-list-view .table {
+    font-size: 9pt;
+  }
+  
+  .case-card {
+    border: 1pt solid #000 !important;
+    margin-bottom: 8pt;
+    page-break-inside: avoid;
+  }
+  
+  .case-number {
+    font-weight: bold !important;
+    font-size: 11pt;
+  }
+  
+  .case-priority,
+  .case-status {
+    border: 1pt solid #000 !important;
+    padding: 2pt 4pt !important;
+    font-size: 8pt !important;
+    font-weight: bold !important;
+  }
+  
+  /* Knowledge Search Results */
+  .knowledge-result-item {
+    border: 1pt solid #000 !important;
+    margin-bottom: 8pt;
+    padding: 8pt !important;
+    page-break-inside: avoid;
+  }
+  
+  .knowledge-result-title {
+    font-weight: bold !important;
+    font-size: 12pt;
+    margin-bottom: 4pt;
+  }
+  
+  .knowledge-result-snippet {
+    font-size: 10pt;
+    line-height: 1.3;
+    margin-bottom: 4pt;
+  }
+  
+  .knowledge-result-meta {
+    font-size: 9pt;
+    font-style: italic;
+    border-top: 1pt solid #ccc !important;
+    padding-top: 4pt;
+  }
+  
+  /* Dashboard Metrics */
+  .metric-card {
+    border: 1pt solid #000 !important;
+    padding: 8pt !important;
+    margin-bottom: 8pt;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  
+  .metric-value {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 4pt;
+  }
+  
+  .metric-label {
+    font-size: 10pt;
+    text-transform: uppercase;
+  }
+  
+  /* Charts - replace with text summary */
+  .chart-container:before {
+    content: "[CHART: " attr(data-chart-title) "]";
+    display: block;
+    font-weight: bold;
+    text-align: center;
+    padding: 12pt;
+    border: 1pt dashed #000;
+  }
+  
+  canvas,
+  .chart,
+  .graph {
+    display: none !important;
+  }
+  
+  /* =================================================================
+     UTILITY CLASSES
+     ================================================================= */
+  
+  .page-break {
+    page-break-before: always;
+  }
+  
+  .page-break-after {
+    page-break-after: always;
+  }
+  
+  .no-page-break {
+    page-break-inside: avoid;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .print-hidden {
+    display: none !important;
+  }
+  
+  /* Text alignment */
+  .text-left { text-align: left !important; }
+  .text-center { text-align: center !important; }
+  .text-right { text-align: right !important; }
+  
+  /* Font weights */
+  .font-weight-normal { font-weight: normal !important; }
+  .font-weight-bold { font-weight: bold !important; }
+  
+  /* Margins and padding for print */
+  .m-print-0 { margin: 0 !important; }
+  .mt-print-1 { margin-top: 4pt !important; }
+  .mb-print-1 { margin-bottom: 4pt !important; }
+  .mt-print-2 { margin-top: 8pt !important; }
+  .mb-print-2 { margin-bottom: 8pt !important; }
+  
+  /* =================================================================
+     DOCUMENT HEADER AND FOOTER
+     ================================================================= */
+  
+  /* Document title */
+  .document-title {
+    font-size: 20pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 16pt;
+    padding-bottom: 8pt;
+    border-bottom: 2pt solid #000;
+  }
+  
+  /* Print timestamp */
+  .print-timestamp:after {
+    content: "Printed: " attr(data-timestamp);
+    display: block;
+    text-align: right;
+    font-size: 9pt;
+    font-style: italic;
+    margin-top: 8pt;
+    padding-top: 4pt;
+    border-top: 1pt solid #ccc;
+  }
+  
+  /* Page numbering */
+  .page-number:after {
+    content: "Page " counter(page) " of " counter(pages);
+    position: fixed;
+    bottom: 1cm;
+    right: 1cm;
+    font-size: 9pt;
+  }
+  
+  /* =================================================================
+     CASE-SPECIFIC PRINT LAYOUTS
+     ================================================================= */
+  
+  /* Case Detail Print Layout */
+  .case-detail-print {
+    page-break-before: always;
+  }
+  
+  .case-header-print {
+    border: 2pt solid #000 !important;
+    padding: 8pt !important;
+    margin-bottom: 12pt;
+    background: #f0f0f0 !important;
+  }
+  
+  .case-header-print h1 {
+    margin: 0 0 4pt 0;
+    font-size: 16pt;
+  }
+  
+  .case-meta-print {
+    display: table;
+    width: 100%;
+    border: 1pt solid #000 !important;
+    margin-bottom: 12pt;
+  }
+  
+  .case-meta-print .row {
+    display: table-row;
+  }
+  
+  .case-meta-print .label,
+  .case-meta-print .value {
+    display: table-cell;
+    padding: 4pt 6pt !important;
+    border-bottom: 1pt solid #ccc !important;
+    vertical-align: top;
+  }
+  
+  .case-meta-print .label {
+    font-weight: bold;
+    width: 30%;
+    background: #f8f8f8 !important;
+  }
+  
+  /* Case History Print */
+  .case-history-print .history-item {
+    border: 1pt solid #000 !important;
+    margin-bottom: 8pt;
+    padding: 6pt !important;
+    page-break-inside: avoid;
+  }
+  
+  .case-history-print .history-date {
+    font-weight: bold;
+    font-size: 10pt;
+  }
+  
+  .case-history-print .history-user {
+    font-style: italic;
+    font-size: 9pt;
+  }
+  
+  .case-history-print .history-content {
+    margin-top: 4pt;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+  
+  /* =================================================================
+     KNOWLEDGE ARTICLE PRINT LAYOUT
+     ================================================================= */
+  
+  .article-print {
+    page-break-before: always;
+  }
+  
+  .article-header-print {
+    border-bottom: 2pt solid #000 !important;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+  }
+  
+  .article-title-print {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 4pt;
+  }
+  
+  .article-meta-print {
+    font-size: 10pt;
+    font-style: italic;
+    color: #666 !important;
+  }
+  
+  .article-content-print {
+    line-height: 1.5;
+    text-align: justify;
+  }
+  
+  .article-content-print h1,
+  .article-content-print h2,
+  .article-content-print h3 {
+    page-break-after: avoid;
+  }
+  
+  .article-toc-print {
+    border: 1pt solid #000 !important;
+    padding: 8pt !important;
+    margin: 12pt 0;
+    background: #f8f8f8 !important;
+  }
+  
+  .article-toc-print h4 {
+    margin-top: 0;
+    font-size: 12pt;
+  }
+  
+  .article-toc-print ul {
+    margin-bottom: 0;
+  }
+  
+  /* =================================================================
+     REPORT PRINT LAYOUTS
+     ================================================================= */
+  
+  .report-print {
+    page-break-before: always;
+  }
+  
+  .report-header {
+    text-align: center;
+    border-bottom: 2pt solid #000 !important;
+    padding-bottom: 8pt;
+    margin-bottom: 16pt;
+  }
+  
+  .report-title {
+    font-size: 20pt;
+    font-weight: bold;
+    margin-bottom: 4pt;
+  }
+  
+  .report-subtitle {
+    font-size: 12pt;
+    font-style: italic;
+  }
+  
+  .report-summary {
+    border: 1pt solid #000 !important;
+    padding: 8pt !important;
+    margin-bottom: 12pt;
+    background: #f0f0f0 !important;
+  }
+  
+  .report-section {
+    margin-bottom: 16pt;
+    page-break-inside: avoid;
+  }
+  
+  .report-section h2 {
+    border-bottom: 1pt solid #000 !important;
+    padding-bottom: 4pt;
+  }
+  
+}
+
+/* =================================================================
+   PRINT PREVIEW STYLES (for screen when print mode is active)
+   ================================================================= */
+
+.print-preview {
+  background: #fff !important;
+  color: #000 !important;
+  font-family: "Times New Roman", Times, serif !important;
+  line-height: 1.4;
+}
+
+.print-preview .no-print {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.print-preview .print-only {
+  display: block !important;
+}

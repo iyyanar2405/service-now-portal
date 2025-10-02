@@ -1,0 +1,720 @@
+/**
+ * ServiceNow Engagement Center - Blue Theme
+ * 
+ * Professional blue theme with excellent contrast and accessibility.
+ * Perfect for corporate environments and professional applications.
+ * Includes various shades of blue with complementary colors.
+ * 
+ * @version 1.0
+ * @date 2024-12-19
+ */
+
+/* =================================================================
+   BLUE THEME CSS VARIABLES
+   ================================================================= */
+
+:root[data-theme="blue"],
+.theme-blue {
+  /* Primary Blues */
+  --primary-color: #1e40af;
+  --primary-dark: #1e3a8a;
+  --primary-light: #3b82f6;
+  --primary-rgb: 30, 64, 175;
+  
+  /* Secondary Blues */
+  --secondary-color: #475569;
+  --secondary-dark: #334155;
+  --secondary-light: #64748b;
+  
+  /* Accent Colors */
+  --accent-color: #0ea5e9;
+  --accent-dark: #0284c7;
+  --accent-light: #38bdf8;
+  
+  /* Status Colors - Blue Theme Optimized */
+  --success-color: #059669;
+  --success-dark: #047857;
+  --success-light: #10b981;
+  
+  --warning-color: #d97706;
+  --warning-dark: #b45309;
+  --warning-light: #f59e0b;
+  
+  --danger-color: #dc2626;
+  --danger-dark: #b91c1c;
+  --danger-light: #ef4444;
+  
+  --info-color: #0284c7;
+  --info-dark: #0369a1;
+  --info-light: #0ea5e9;
+  
+  /* Blue Neutral Colors */
+  --white: #ffffff;
+  --black: #000000;
+  
+  /* Blue Grays */
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  
+  /* Background Colors */
+  --body-bg: #f8fafc;
+  --surface-bg: #ffffff;
+  --card-bg: #ffffff;
+  --modal-bg: #ffffff;
+  --navbar-bg: #1e40af;
+  --sidebar-bg: #f1f5f9;
+  
+  /* Text Colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  
+  /* Border Colors */
+  --border-color: #e2e8f0;
+  --border-light: #f1f5f9;
+  --border-dark: #cbd5e1;
+  
+  /* Form Colors */
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-focus: #1e40af;
+  --input-text: #0f172a;
+  --input-placeholder: #94a3b8;
+  
+  /* Button Colors */
+  --btn-primary-bg: #1e40af;
+  --btn-primary-hover: #1e3a8a;
+  --btn-secondary-bg: #475569;
+  --btn-secondary-hover: #334155;
+  
+  /* Table Colors */
+  --table-bg: #ffffff;
+  --table-stripe: #f8fafc;
+  --table-hover: #f1f5f9;
+  --table-border: #e2e8f0;
+  
+  /* Navigation Colors */
+  --nav-bg: #1e40af;
+  --nav-link: #ffffff;
+  --nav-link-hover: #f1f5f9;
+  --nav-active: #0ea5e9;
+  
+  /* Alert Colors - Blue Theme */
+  --alert-success-bg: #ecfdf5;
+  --alert-success-border: #a7f3d0;
+  --alert-success-text: #047857;
+  
+  --alert-warning-bg: #fffbeb;
+  --alert-warning-border: #fed7aa;
+  --alert-warning-text: #b45309;
+  
+  --alert-danger-bg: #fef2f2;
+  --alert-danger-border: #fecaca;
+  --alert-danger-text: #b91c1c;
+  
+  --alert-info-bg: #eff6ff;
+  --alert-info-border: #bfdbfe;
+  --alert-info-text: #1d4ed8;
+  
+  /* Blue Theme Specific Colors */
+  --blue-primary: #1e40af;
+  --blue-secondary: #3b82f6;
+  --blue-tertiary: #60a5fa;
+  --blue-quaternary: #93c5fd;
+  
+  /* Blue Gradients */
+  --gradient-primary: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  --gradient-secondary: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+  --gradient-accent: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  
+  /* Shadow Colors */
+  --shadow-sm: 0 1px 2px 0 rgba(30, 64, 175, 0.1);
+  --shadow: 0 1px 3px 0 rgba(30, 64, 175, 0.1), 0 1px 2px 0 rgba(30, 64, 175, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(30, 64, 175, 0.1), 0 2px 4px -1px rgba(30, 64, 175, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(30, 64, 175, 0.1), 0 4px 6px -2px rgba(30, 64, 175, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(30, 64, 175, 0.1), 0 10px 10px -5px rgba(30, 64, 175, 0.04);
+}
+
+/* =================================================================
+   BLUE THEME BASE STYLES
+   ================================================================= */
+
+[data-theme="blue"] body,
+.theme-blue body {
+  background-color: var(--body-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Surface Elements */
+[data-theme="blue"] .card,
+[data-theme="blue"] .modal-content,
+[data-theme="blue"] .dropdown-menu,
+.theme-blue .card,
+.theme-blue .modal-content,
+.theme-blue .dropdown-menu {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+/* Navigation - Blue Theme */
+[data-theme="blue"] .navbar,
+.theme-blue .navbar {
+  background: var(--gradient-primary);
+  border: none;
+}
+
+[data-theme="blue"] .navbar-brand,
+[data-theme="blue"] .nav-link,
+.theme-blue .navbar-brand,
+.theme-blue .nav-link {
+  color: var(--nav-link) !important;
+}
+
+[data-theme="blue"] .nav-link:hover,
+[data-theme="blue"] .nav-link:focus,
+.theme-blue .nav-link:hover,
+.theme-blue .nav-link:focus {
+  color: var(--nav-link-hover) !important;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-base);
+}
+
+[data-theme="blue"] .nav-link.active,
+.theme-blue .nav-link.active {
+  color: var(--nav-active) !important;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-base);
+}
+
+/* Sidebar Navigation */
+[data-theme="blue"] .sidebar,
+.theme-blue .sidebar {
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+}
+
+[data-theme="blue"] .sidebar .nav-link,
+.theme-blue .sidebar .nav-link {
+  color: var(--text-secondary);
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  margin: 0.125rem 0.5rem;
+}
+
+[data-theme="blue"] .sidebar .nav-link:hover,
+.theme-blue .sidebar .nav-link:hover {
+  background-color: rgba(30, 64, 175, 0.1);
+  color: var(--primary-color);
+}
+
+[data-theme="blue"] .sidebar .nav-link.active,
+.theme-blue .sidebar .nav-link.active {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+/* =================================================================
+   FORM ELEMENTS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .form-control,
+[data-theme="blue"] .form-select,
+.theme-blue .form-control,
+.theme-blue .form-select {
+  border-color: var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+}
+
+[data-theme="blue"] .form-control:focus,
+[data-theme="blue"] .form-select:focus,
+.theme-blue .form-control:focus,
+.theme-blue .form-select:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 0.25rem rgba(30, 64, 175, 0.25);
+}
+
+[data-theme="blue"] .form-label,
+.theme-blue .form-label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+[data-theme="blue"] .form-text,
+.theme-blue .form-text {
+  color: var(--text-muted);
+}
+
+/* Input Groups */
+[data-theme="blue"] .input-group-text,
+.theme-blue .input-group-text {
+  background-color: var(--gray-100);
+  border-color: var(--input-border);
+  color: var(--text-secondary);
+}
+
+/* =================================================================
+   BUTTONS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .btn-primary,
+.theme-blue .btn-primary {
+  background: var(--gradient-primary);
+  border-color: var(--btn-primary-bg);
+  color: var(--white);
+  font-weight: 600;
+}
+
+[data-theme="blue"] .btn-primary:hover,
+[data-theme="blue"] .btn-primary:focus,
+.theme-blue .btn-primary:hover,
+.theme-blue .btn-primary:focus {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="blue"] .btn-secondary,
+.theme-blue .btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-bg);
+  color: var(--white);
+}
+
+[data-theme="blue"] .btn-secondary:hover,
+.theme-blue .btn-secondary:hover {
+  background-color: var(--btn-secondary-hover);
+  border-color: var(--btn-secondary-hover);
+}
+
+[data-theme="blue"] .btn-outline-primary,
+.theme-blue .btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+[data-theme="blue"] .btn-outline-primary:hover,
+.theme-blue .btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--white);
+}
+
+/* Button Variants */
+[data-theme="blue"] .btn-info,
+.theme-blue .btn-info {
+  background-color: var(--info-color);
+  border-color: var(--info-color);
+}
+
+[data-theme="blue"] .btn-info:hover,
+.theme-blue .btn-info:hover {
+  background-color: var(--info-dark);
+  border-color: var(--info-dark);
+}
+
+/* =================================================================
+   TABLES - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .table,
+.theme-blue .table {
+  background-color: var(--table-bg);
+  color: var(--text-primary);
+}
+
+[data-theme="blue"] .table th,
+.theme-blue .table th {
+  background: var(--gradient-primary);
+  color: var(--white);
+  border-color: var(--primary-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="blue"] .table td,
+.theme-blue .table td {
+  border-color: var(--table-border);
+}
+
+[data-theme="blue"] .table-striped > tbody > tr:nth-of-type(odd),
+.theme-blue .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: var(--table-stripe);
+}
+
+[data-theme="blue"] .table-hover tbody tr:hover,
+.theme-blue .table-hover tbody tr:hover {
+  background-color: var(--table-hover);
+}
+
+/* Table Actions */
+[data-theme="blue"] .table .btn-sm,
+.theme-blue .table .btn-sm {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* =================================================================
+   ALERTS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .alert,
+.theme-blue .alert {
+  border-left: 4px solid;
+  border-radius: 0.5rem;
+}
+
+[data-theme="blue"] .alert-success,
+.theme-blue .alert-success {
+  background-color: var(--alert-success-bg);
+  border-color: var(--success-color);
+  color: var(--alert-success-text);
+}
+
+[data-theme="blue"] .alert-warning,
+.theme-blue .alert-warning {
+  background-color: var(--alert-warning-bg);
+  border-color: var(--warning-color);
+  color: var(--alert-warning-text);
+}
+
+[data-theme="blue"] .alert-danger,
+.theme-blue .alert-danger {
+  background-color: var(--alert-danger-bg);
+  border-color: var(--danger-color);
+  color: var(--alert-danger-text);
+}
+
+[data-theme="blue"] .alert-info,
+.theme-blue .alert-info {
+  background-color: var(--alert-info-bg);
+  border-color: var(--info-color);
+  color: var(--alert-info-text);
+}
+
+/* =================================================================
+   CARDS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .card,
+.theme-blue .card {
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+[data-theme="blue"] .card-header,
+.theme-blue .card-header {
+  background: var(--gradient-primary);
+  color: var(--white);
+  border-bottom: 1px solid var(--primary-color);
+  font-weight: 600;
+}
+
+[data-theme="blue"] .card-title,
+.theme-blue .card-title {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+[data-theme="blue"] .card-subtitle,
+.theme-blue .card-subtitle {
+  color: var(--text-secondary);
+}
+
+[data-theme="blue"] .card-footer,
+.theme-blue .card-footer {
+  background-color: var(--gray-50);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Card Hover Effects */
+[data-theme="blue"] .card:hover,
+.theme-blue .card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* =================================================================
+   BADGES AND PILLS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .badge,
+.theme-blue .badge {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="blue"] .badge.bg-primary,
+.theme-blue .badge.bg-primary {
+  background: var(--gradient-primary) !important;
+}
+
+[data-theme="blue"] .badge.bg-secondary,
+.theme-blue .badge.bg-secondary {
+  background-color: var(--secondary-color) !important;
+}
+
+[data-theme="blue"] .badge.bg-info,
+.theme-blue .badge.bg-info {
+  background-color: var(--info-color) !important;
+}
+
+/* =================================================================
+   PROGRESS BARS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .progress,
+.theme-blue .progress {
+  background-color: var(--gray-200);
+  height: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+[data-theme="blue"] .progress-bar,
+.theme-blue .progress-bar {
+  background: var(--gradient-primary);
+  border-radius: 0.5rem;
+}
+
+[data-theme="blue"] .progress-bar-striped,
+.theme-blue .progress-bar-striped {
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+  background-size: 1rem 1rem;
+}
+
+/* =================================================================
+   DROPDOWNS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .dropdown-menu,
+.theme-blue .dropdown-menu {
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="blue"] .dropdown-item,
+.theme-blue .dropdown-item {
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+[data-theme="blue"] .dropdown-item:hover,
+[data-theme="blue"] .dropdown-item:focus,
+.theme-blue .dropdown-item:hover,
+.theme-blue .dropdown-item:focus {
+  background-color: rgba(30, 64, 175, 0.1);
+  color: var(--primary-color);
+}
+
+[data-theme="blue"] .dropdown-item.active,
+.theme-blue .dropdown-item.active {
+  background: var(--gradient-primary);
+  color: var(--white);
+}
+
+[data-theme="blue"] .dropdown-header,
+.theme-blue .dropdown-header {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* =================================================================
+   PAGINATION - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .pagination,
+.theme-blue .pagination {
+  --bs-pagination-color: var(--primary-color);
+  --bs-pagination-border-color: var(--border-color);
+  --bs-pagination-hover-color: var(--primary-dark);
+  --bs-pagination-hover-bg: var(--gray-100);
+  --bs-pagination-hover-border-color: var(--primary-color);
+  --bs-pagination-active-color: var(--white);
+  --bs-pagination-active-bg: var(--primary-color);
+  --bs-pagination-active-border-color: var(--primary-color);
+}
+
+/* =================================================================
+   MODALS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .modal-header,
+.theme-blue .modal-header {
+  background: var(--gradient-primary);
+  color: var(--white);
+  border-bottom: 1px solid var(--primary-color);
+}
+
+[data-theme="blue"] .modal-title,
+.theme-blue .modal-title {
+  color: var(--white);
+  font-weight: 600;
+}
+
+[data-theme="blue"] .btn-close,
+.theme-blue .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* =================================================================
+   ACCORDIONS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .accordion-button,
+.theme-blue .accordion-button {
+  background-color: var(--gray-50);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="blue"] .accordion-button:not(.collapsed),
+.theme-blue .accordion-button:not(.collapsed) {
+  background: var(--gradient-primary);
+  color: var(--white);
+  border-color: var(--primary-color);
+}
+
+[data-theme="blue"] .accordion-button:focus,
+.theme-blue .accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(30, 64, 175, 0.25);
+  border-color: var(--primary-color);
+}
+
+/* =================================================================
+   LIST GROUPS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .list-group-item,
+.theme-blue .list-group-item {
+  border-color: var(--border-color);
+}
+
+[data-theme="blue"] .list-group-item.active,
+.theme-blue .list-group-item.active {
+  background: var(--gradient-primary);
+  border-color: var(--primary-color);
+}
+
+[data-theme="blue"] .list-group-item-action:hover,
+.theme-blue .list-group-item-action:hover {
+  background-color: rgba(30, 64, 175, 0.05);
+  color: var(--primary-color);
+}
+
+/* =================================================================
+   BREADCRUMBS - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .breadcrumb,
+.theme-blue .breadcrumb {
+  background-color: var(--gray-50);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+[data-theme="blue"] .breadcrumb-item a,
+.theme-blue .breadcrumb-item a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+[data-theme="blue"] .breadcrumb-item a:hover,
+.theme-blue .breadcrumb-item a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+[data-theme="blue"] .breadcrumb-item.active,
+.theme-blue .breadcrumb-item.active {
+  color: var(--text-secondary);
+}
+
+/* =================================================================
+   SPINNERS AND LOADING - BLUE THEME
+   ================================================================= */
+
+[data-theme="blue"] .spinner-border,
+.theme-blue .spinner-border {
+  color: var(--primary-color);
+}
+
+[data-theme="blue"] .spinner-grow,
+.theme-blue .spinner-grow {
+  color: var(--primary-color);
+}
+
+/* Custom loading animation */
+[data-theme="blue"] .loading-blue,
+.theme-blue .loading-blue {
+  background: var(--gradient-primary);
+  background-size: 200% 200%;
+  animation: gradient-shift 2s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =================================================================
+   UTILITY CLASSES - BLUE THEME
+   ================================================================= */
+
+/* Blue color variations */
+[data-theme="blue"] .text-blue,
+.theme-blue .text-blue { color: var(--blue-primary) !important; }
+
+[data-theme="blue"] .text-blue-light,
+.theme-blue .text-blue-light { color: var(--blue-tertiary) !important; }
+
+[data-theme="blue"] .text-blue-dark,
+.theme-blue .text-blue-dark { color: var(--primary-dark) !important; }
+
+[data-theme="blue"] .bg-blue,
+.theme-blue .bg-blue { 
+  background-color: var(--blue-primary) !important; 
+  color: var(--white) !important;
+}
+
+[data-theme="blue"] .bg-blue-light,
+.theme-blue .bg-blue-light { 
+  background-color: var(--blue-quaternary) !important; 
+  color: var(--text-primary) !important;
+}
+
+[data-theme="blue"] .bg-gradient-blue,
+.theme-blue .bg-gradient-blue { 
+  background: var(--gradient-primary) !important; 
+  color: var(--white) !important;
+}
+
+/* Border utilities */
+[data-theme="blue"] .border-blue,
+.theme-blue .border-blue { border-color: var(--blue-primary) !important; }
+
+[data-theme="blue"] .border-blue-light,
+.theme-blue .border-blue-light { border-color: var(--blue-tertiary) !important; }

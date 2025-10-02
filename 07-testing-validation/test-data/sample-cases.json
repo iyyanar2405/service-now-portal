@@ -1,0 +1,987 @@
+{
+  "metadata": {
+    "generated_date": "2024-01-15T10:00:00Z",
+    "version": "1.0",
+    "environment": "development",
+    "description": "Sample test data for ServiceNow Customer Service Portal testing",
+    "total_cases": 25,
+    "data_classification": "test_data_only"
+  },
+  "sample_cases": [
+    {
+      "case_id": "CS0001001",
+      "number": "CS0001001",
+      "short_description": "Password reset request for employee portal",
+      "description": "User unable to access employee portal after password expiration. Needs immediate reset to complete quarterly review submission.",
+      "category": "Access Issue",
+      "subcategory": "Password Reset",
+      "priority": "3 - Moderate",
+      "urgency": "2 - High",
+      "impact": "3 - Low",
+      "state": "New",
+      "assigned_to": "john.smith@company.com",
+      "caller_id": "sarah.johnson@company.com",
+      "opened_by": "sarah.johnson@company.com",
+      "opened_at": "2024-01-15T09:15:00Z",
+      "contact_type": "Self-service",
+      "location": "Building A - Floor 3",
+      "department": "Human Resources",
+      "business_service": "Employee Portal",
+      "configuration_item": "Portal Authentication System",
+      "knowledge_articles": ["KB001234", "KB001567"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T09:15:00Z",
+          "user": "sarah.johnson@company.com",
+          "note": "Initial case creation - password expired and reset link not working"
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001002",
+      "number": "CS0001002", 
+      "short_description": "Software installation request - Adobe Creative Suite",
+      "description": "Marketing team member requires Adobe Creative Suite installation for upcoming campaign materials. Business justification: Q1 marketing campaign launch.",
+      "category": "Software Request",
+      "subcategory": "New Installation",
+      "priority": "4 - Low",
+      "urgency": "3 - Medium",
+      "impact": "4 - Low",
+      "state": "In Progress",
+      "assigned_to": "it-support-team@company.com",
+      "caller_id": "michael.chen@company.com",
+      "opened_by": "michael.chen@company.com",
+      "opened_at": "2024-01-14T14:30:00Z",
+      "contact_type": "Web",
+      "location": "Building B - Floor 2",
+      "department": "Marketing",
+      "business_service": "Software Provisioning",
+      "configuration_item": "Adobe Creative Suite License Pool",
+      "knowledge_articles": ["KB002345", "KB002678"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-14T14:30:00Z",
+          "user": "michael.chen@company.com",
+          "note": "Software request submitted with manager approval"
+        },
+        {
+          "timestamp": "2024-01-14T16:45:00Z",
+          "user": "it-support-team@company.com",
+          "note": "License availability confirmed. Scheduling installation."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001003",
+      "number": "CS0001003",
+      "short_description": "Network connectivity issues in conference room",
+      "description": "WiFi connection unstable in Conference Room C causing disruption to client meetings. Affects video conferencing and presentation sharing.",
+      "category": "Network Issue", 
+      "subcategory": "WiFi Problem",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "2 - Medium",
+      "state": "Resolved",
+      "assigned_to": "network-team@company.com",
+      "caller_id": "lisa.wang@company.com",
+      "opened_by": "reception@company.com",
+      "opened_at": "2024-01-12T11:00:00Z",
+      "contact_type": "Phone",
+      "location": "Building A - Conference Room C",
+      "department": "Facilities",
+      "business_service": "Network Infrastructure",
+      "configuration_item": "WAP-CONF-C-01",
+      "knowledge_articles": ["KB003456", "KB003789"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-12T11:00:00Z",
+          "user": "reception@company.com",
+          "note": "Multiple reports of WiFi issues in Conference Room C"
+        },
+        {
+          "timestamp": "2024-01-12T13:15:00Z",
+          "user": "network-team@company.com",
+          "note": "Investigating access point connectivity"
+        },
+        {
+          "timestamp": "2024-01-12T15:30:00Z",
+          "user": "network-team@company.com",
+          "note": "Faulty access point replaced. Testing connectivity."
+        }
+      ],
+      "resolution_code": "Hardware Replacement",
+      "resolution_notes": "Replaced faulty wireless access point WAP-CONF-C-01. Verified connectivity restored and performance improved.",
+      "closed_at": "2024-01-12T16:00:00Z",
+      "resolved_at": "2024-01-12T15:45:00Z",
+      "customer_satisfaction": 4
+    },
+    {
+      "case_id": "CS0001004",
+      "number": "CS0001004",
+      "short_description": "Printer offline - Finance Department",
+      "description": "Main finance department printer showing offline status. Unable to print invoices and financial reports. Impacting month-end closing procedures.",
+      "category": "Hardware Issue",
+      "subcategory": "Printer Problem",
+      "priority": "2 - High",
+      "urgency": "1 - Critical",
+      "impact": "3 - Low",
+      "state": "Work in Progress",
+      "assigned_to": "field-services@company.com",
+      "caller_id": "robert.taylor@company.com",
+      "opened_by": "robert.taylor@company.com",
+      "opened_at": "2024-01-15T08:00:00Z",
+      "contact_type": "Self-service",
+      "location": "Building A - Floor 1",
+      "department": "Finance",
+      "business_service": "Print Services",
+      "configuration_item": "PRINTER-FIN-001",
+      "knowledge_articles": ["KB004567", "KB004890"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T08:00:00Z",
+          "user": "robert.taylor@company.com",
+          "note": "Printer showing offline. Tried restarting but issue persists."
+        },
+        {
+          "timestamp": "2024-01-15T08:30:00Z",
+          "user": "field-services@company.com",
+          "note": "Dispatching technician to investigate network connectivity"
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001005",
+      "number": "CS0001005",
+      "short_description": "Email delivery delays affecting customer communication",
+      "description": "Outbound emails experiencing significant delays (2+ hours). Affecting customer service response times and SLA compliance.",
+      "category": "Email Issue",
+      "subcategory": "Delivery Problem",
+      "priority": "1 - Critical",
+      "urgency": "1 - Critical", 
+      "impact": "1 - High",
+      "state": "Escalated",
+      "assigned_to": "email-admin@company.com",
+      "caller_id": "customer-service@company.com",
+      "opened_by": "service.manager@company.com",
+      "opened_at": "2024-01-15T07:30:00Z",
+      "contact_type": "Phone",
+      "location": "Building B - Floor 1",
+      "department": "Customer Service",
+      "business_service": "Email System",
+      "configuration_item": "Exchange Server Cluster",
+      "knowledge_articles": ["KB005678", "KB005901"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T07:30:00Z",
+          "user": "service.manager@company.com",
+          "note": "Multiple customers reporting delayed responses. Email queue backing up."
+        },
+        {
+          "timestamp": "2024-01-15T08:00:00Z",
+          "user": "email-admin@company.com",
+          "note": "Investigating mail server performance. Escalating to vendor."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001006",
+      "number": "CS0001006",
+      "short_description": "Mobile device setup for new employee",
+      "description": "New hire requires iPhone configuration with company email, VPN, and security apps. Start date: January 16, 2024.",
+      "category": "Device Setup",
+      "subcategory": "Mobile Configuration",
+      "priority": "4 - Low",
+      "urgency": "3 - Medium",
+      "impact": "4 - Low",
+      "state": "Pending",
+      "assigned_to": "mobile-team@company.com",
+      "caller_id": "hr-team@company.com",
+      "opened_by": "jennifer.davis@company.com",
+      "opened_at": "2024-01-13T16:00:00Z",
+      "contact_type": "Email",
+      "location": "Building A - Floor 2",
+      "department": "Human Resources",
+      "business_service": "Mobile Device Management",
+      "configuration_item": "MDM System",
+      "knowledge_articles": ["KB006789", "KB006012"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-13T16:00:00Z",
+          "user": "jennifer.davis@company.com",
+          "note": "New employee David Williams needs mobile setup before start date"
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001007",
+      "number": "CS0001007",
+      "short_description": "Database performance degradation - CRM system",
+      "description": "CRM application response times significantly slower than normal. Customer lookup queries timing out after 30 seconds.",
+      "category": "Performance Issue",
+      "subcategory": "Database Slowness",
+      "priority": "1 - Critical",
+      "urgency": "2 - High",
+      "impact": "1 - High",
+      "state": "Resolved",
+      "assigned_to": "dba-team@company.com",
+      "caller_id": "sales-team@company.com",
+      "opened_by": "sales.manager@company.com",
+      "opened_at": "2024-01-11T10:15:00Z",
+      "contact_type": "Self-service",
+      "location": "Building B - Floor 3",
+      "department": "Sales",
+      "business_service": "CRM Application",
+      "configuration_item": "CRM Database Server",
+      "knowledge_articles": ["KB007890", "KB007123"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-11T10:15:00Z",
+          "user": "sales.manager@company.com", 
+          "note": "CRM extremely slow. Sales team cannot access customer records."
+        },
+        {
+          "timestamp": "2024-01-11T11:30:00Z",
+          "user": "dba-team@company.com",
+          "note": "Investigating database performance metrics and query execution plans"
+        },
+        {
+          "timestamp": "2024-01-11T14:45:00Z",
+          "user": "dba-team@company.com",
+          "note": "Identified missing indexes. Rebuilding indexes and updating statistics."
+        }
+      ],
+      "resolution_code": "Database Optimization",
+      "resolution_notes": "Rebuilt missing database indexes and updated statistics. Performance restored to normal levels. Monitoring ongoing.",
+      "closed_at": "2024-01-11T16:30:00Z",
+      "resolved_at": "2024-01-11T15:15:00Z",
+      "customer_satisfaction": 5
+    },
+    {
+      "case_id": "CS0001008",
+      "number": "CS0001008",
+      "short_description": "VPN connection fails for remote worker",
+      "description": "Employee working remotely unable to establish VPN connection. Error message: 'Authentication failed'. Blocks access to internal systems.",
+      "category": "Access Issue",
+      "subcategory": "VPN Problem",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "3 - Low",
+      "state": "Awaiting User Info",
+      "assigned_to": "network-security@company.com",
+      "caller_id": "remote.worker@company.com",
+      "opened_by": "remote.worker@company.com",
+      "opened_at": "2024-01-15T09:45:00Z",
+      "contact_type": "Self-service",
+      "location": "Remote - Home Office",
+      "department": "Engineering",
+      "business_service": "VPN Service",
+      "configuration_item": "VPN Gateway",
+      "knowledge_articles": ["KB008901", "KB008234"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T09:45:00Z",
+          "user": "remote.worker@company.com",
+          "note": "VPN authentication failing. Tried multiple times with correct credentials."
+        },
+        {
+          "timestamp": "2024-01-15T10:15:00Z",
+          "user": "network-security@company.com",
+          "note": "Checking certificate validity and account status. Need user to confirm current location."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001009",
+      "number": "CS0001009",
+      "short_description": "Shared drive access permission error",
+      "description": "Finance team unable to access shared project folder on network drive. 'Access denied' error when trying to open Q4 budget files.",
+      "category": "Access Issue",
+      "subcategory": "File Permissions",
+      "priority": "3 - Moderate",
+      "urgency": "3 - Medium",
+      "impact": "2 - Medium",
+      "state": "Resolved",
+      "assigned_to": "file-services@company.com",
+      "caller_id": "finance-team@company.com",
+      "opened_by": "budget.analyst@company.com",
+      "opened_at": "2024-01-10T13:20:00Z",
+      "contact_type": "Email",
+      "location": "Building A - Floor 1",
+      "department": "Finance",
+      "business_service": "File Services",
+      "configuration_item": "File Server FS-001",
+      "knowledge_articles": ["KB009012", "KB009345"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-10T13:20:00Z",
+          "user": "budget.analyst@company.com",
+          "note": "Cannot access \\\\server\\finance\\projects\\Q4Budget folder"
+        },
+        {
+          "timestamp": "2024-01-10T14:00:00Z",
+          "user": "file-services@company.com",
+          "note": "Checking Active Directory group memberships and folder permissions"
+        },
+        {
+          "timestamp": "2024-01-10T15:30:00Z",
+          "user": "file-services@company.com",
+          "note": "Permission inheritance broken during folder restructure. Correcting ACLs."
+        }
+      ],
+      "resolution_code": "Permission Correction",
+      "resolution_notes": "Restored proper permission inheritance on project folder. Finance team access confirmed working.",
+      "closed_at": "2024-01-10T16:00:00Z",
+      "resolved_at": "2024-01-10T15:45:00Z",
+      "customer_satisfaction": 4
+    },
+    {
+      "case_id": "CS0001010",
+      "number": "CS0001010",
+      "short_description": "Application crash - Accounting software",
+      "description": "Accounting application crashes when generating monthly reports. Error occurs at 'invoice summary' step. Prevents month-end processing.",
+      "category": "Application Issue",
+      "subcategory": "Software Crash",
+      "priority": "1 - Critical",
+      "urgency": "1 - Critical",
+      "impact": "2 - Medium",
+      "state": "In Progress",
+      "assigned_to": "app-support@company.com",
+      "caller_id": "accounting@company.com",
+      "opened_by": "chief.accountant@company.com",
+      "opened_at": "2024-01-15T11:30:00Z",
+      "contact_type": "Phone",
+      "location": "Building A - Floor 1",
+      "department": "Accounting",
+      "business_service": "Financial Applications",
+      "configuration_item": "QuickBooks Enterprise Server",
+      "knowledge_articles": ["KB010123", "KB010456"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T11:30:00Z",
+          "user": "chief.accountant@company.com",
+          "note": "Accounting software crashing during report generation. Month-end deadline at risk."
+        },
+        {
+          "timestamp": "2024-01-15T12:00:00Z",
+          "user": "app-support@company.com",
+          "note": "Collecting crash logs and investigating database connections. Coordinating with vendor."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001011",
+      "number": "CS0001011",
+      "short_description": "New user account setup request",
+      "description": "Create accounts and system access for new marketing coordinator. Required systems: Active Directory, CRM, Email, Marketing Platform.",
+      "category": "Account Request",
+      "subcategory": "New User Setup",
+      "priority": "4 - Low",
+      "urgency": "3 - Medium",
+      "impact": "4 - Low",
+      "state": "New",
+      "assigned_to": "user-admin@company.com",
+      "caller_id": "hr-team@company.com",
+      "opened_by": "hr.coordinator@company.com",
+      "opened_at": "2024-01-15T12:00:00Z",
+      "contact_type": "Self-service",
+      "location": "Building B - Floor 2",
+      "department": "Human Resources",
+      "business_service": "User Account Management",
+      "configuration_item": "Active Directory Domain",
+      "knowledge_articles": ["KB011234", "KB011567"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T12:00:00Z",
+          "user": "hr.coordinator@company.com",
+          "note": "New employee starts Monday. Name: Alex Martinez, Role: Marketing Coordinator"
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001012",
+      "number": "CS0001012",
+      "short_description": "Backup system alert - Storage capacity warning",
+      "description": "Automated alert: Backup storage at 85% capacity. Predicted to reach 100% within 5 days if growth continues at current rate.",
+      "category": "System Alert",
+      "subcategory": "Storage Warning",
+      "priority": "2 - High",
+      "urgency": "3 - Medium",
+      "impact": "1 - High",
+      "state": "Work in Progress",
+      "assigned_to": "backup-admin@company.com",
+      "caller_id": "monitoring@company.com",
+      "opened_by": "system.monitor@company.com",
+      "opened_at": "2024-01-15T06:00:00Z",
+      "contact_type": "Alert",
+      "location": "Data Center - Rack 15",
+      "department": "IT Operations",
+      "business_service": "Backup Services",
+      "configuration_item": "Backup Storage Array BSA-001",
+      "knowledge_articles": ["KB012345", "KB012678"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T06:00:00Z",
+          "user": "system.monitor@company.com",
+          "note": "Automated storage capacity alert triggered at 85% threshold"
+        },
+        {
+          "timestamp": "2024-01-15T08:00:00Z",
+          "user": "backup-admin@company.com",
+          "note": "Reviewing backup retention policies and investigating storage expansion options"
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001013",
+      "number": "CS0001013", 
+      "short_description": "Website loading slowly for customers",
+      "description": "Company website response times increased significantly. Page load times now averaging 8-10 seconds. Affecting customer experience and sales.",
+      "category": "Performance Issue",
+      "subcategory": "Website Slowness",
+      "priority": "1 - Critical",
+      "urgency": "1 - Critical",
+      "impact": "1 - High",
+      "state": "Escalated",
+      "assigned_to": "web-team@company.com",
+      "caller_id": "sales.director@company.com",
+      "opened_by": "customer.service@company.com",
+      "opened_at": "2024-01-15T10:30:00Z",
+      "contact_type": "Phone",
+      "location": "External - Customer Facing",
+      "department": "Sales",
+      "business_service": "Company Website",
+      "configuration_item": "Web Server Cluster",
+      "knowledge_articles": ["KB013456", "KB013789"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T10:30:00Z", 
+          "user": "customer.service@company.com",
+          "note": "Multiple customer complaints about slow website. Sales team reporting impact on conversions."
+        },
+        {
+          "timestamp": "2024-01-15T11:00:00Z",
+          "user": "web-team@company.com", 
+          "note": "Investigating server performance and CDN status. Escalating to hosting provider."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001014",
+      "number": "CS0001014",
+      "short_description": "Laptop replacement for damaged device",
+      "description": "Employee laptop damaged due to coffee spill. Screen and keyboard non-functional. Need replacement to continue work on project deadline.",
+      "category": "Hardware Issue",
+      "subcategory": "Device Replacement",
+      "priority": "3 - Moderate",
+      "urgency": "2 - High",
+      "impact": "3 - Low",
+      "state": "Pending",
+      "assigned_to": "hardware-team@company.com",
+      "caller_id": "project.manager@company.com",
+      "opened_by": "project.manager@company.com",
+      "opened_at": "2024-01-14T09:30:00Z",
+      "contact_type": "Self-service",
+      "location": "Building B - Floor 4",
+      "department": "Engineering",
+      "business_service": "Hardware Provisioning",
+      "configuration_item": "Laptop Inventory Pool",
+      "knowledge_articles": ["KB014567", "KB014890"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-14T09:30:00Z",
+          "user": "project.manager@company.com",
+          "note": "Accidental liquid damage to laptop. Need replacement ASAP for project work."
+        },
+        {
+          "timestamp": "2024-01-14T11:00:00Z",
+          "user": "hardware-team@company.com",
+          "note": "Checking available laptop inventory. Will arrange data recovery from damaged device."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001015",
+      "number": "CS0001015",
+      "short_description": "Multi-factor authentication setup assistance",
+      "description": "Employee needs help configuring MFA on mobile device. Having trouble with authenticator app setup and backup codes.",
+      "category": "Security Setup",
+      "subcategory": "MFA Configuration",
+      "priority": "3 - Moderate",
+      "urgency": "3 - Medium",
+      "impact": "3 - Low",
+      "state": "Resolved",
+      "assigned_to": "security-team@company.com",
+      "caller_id": "new.employee@company.com",
+      "opened_by": "new.employee@company.com",
+      "opened_at": "2024-01-09T14:15:00Z",
+      "contact_type": "Self-service",
+      "location": "Building A - Floor 2",
+      "department": "Marketing",
+      "business_service": "Security Services",
+      "configuration_item": "MFA System",
+      "knowledge_articles": ["KB015678", "KB015901"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-09T14:15:00Z",
+          "user": "new.employee@company.com",
+          "note": "Unable to complete MFA setup. QR code not scanning properly."
+        },
+        {
+          "timestamp": "2024-01-09T15:00:00Z",
+          "user": "security-team@company.com",
+          "note": "Scheduled screen sharing session to assist with MFA configuration"
+        },
+        {
+          "timestamp": "2024-01-09T16:30:00Z",
+          "user": "security-team@company.com",
+          "note": "Successfully configured authenticator app and provided backup codes"
+        }
+      ],
+      "resolution_code": "User Education",
+      "resolution_notes": "Guided user through proper MFA setup process. Authenticator app configured successfully with backup codes provided.",
+      "closed_at": "2024-01-09T17:00:00Z",
+      "resolved_at": "2024-01-09T16:45:00Z",
+      "customer_satisfaction": 5
+    },
+    {
+      "case_id": "CS0001016",
+      "number": "CS0001016",
+      "short_description": "Calendar synchronization issue with mobile device",
+      "description": "Outlook calendar not syncing to iPhone. Missing appointments and meeting invitations. Causing missed meetings and scheduling conflicts.",
+      "category": "Email Issue",
+      "subcategory": "Calendar Sync",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "3 - Low",
+      "state": "In Progress",
+      "assigned_to": "email-support@company.com",
+      "caller_id": "executive.assistant@company.com",
+      "opened_by": "executive.assistant@company.com",
+      "opened_at": "2024-01-15T08:45:00Z",
+      "contact_type": "Phone",
+      "location": "Building A - Executive Floor",
+      "department": "Executive",
+      "business_service": "Email System",
+      "configuration_item": "Exchange ActiveSync",
+      "knowledge_articles": ["KB016789", "KB016012"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T08:45:00Z",
+          "user": "executive.assistant@company.com",
+          "note": "Calendar stopped syncing to mobile device yesterday. Missing important executive meetings."
+        },
+        {
+          "timestamp": "2024-01-15T09:15:00Z",
+          "user": "email-support@company.com",
+          "note": "Investigating ActiveSync logs and device configuration. May need to recreate mobile profile."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001017",
+      "number": "CS0001017",
+      "short_description": "Security certificate expiration warning",
+      "description": "SSL certificate for internal application expires in 7 days. Need renewal to prevent service disruption and security warnings.",
+      "category": "Security Issue",
+      "subcategory": "Certificate Management",
+      "priority": "2 - High",
+      "urgency": "3 - Medium",
+      "impact": "2 - Medium",
+      "state": "New",
+      "assigned_to": "certificate-admin@company.com",
+      "caller_id": "monitoring@company.com",
+      "opened_by": "security.scanner@company.com",
+      "opened_at": "2024-01-15T12:30:00Z",
+      "contact_type": "Alert",
+      "location": "Data Center - Web Tier",
+      "department": "IT Security",
+      "business_service": "Certificate Management",
+      "configuration_item": "SSL Certificate Store",
+      "knowledge_articles": ["KB017890", "KB017123"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T12:30:00Z",
+          "user": "security.scanner@company.com",
+          "note": "Automated scan detected certificate expiring 2024-01-22. Application: HR Self-Service Portal"
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001018",
+      "number": "CS0001018",
+      "short_description": "Video conferencing audio issues in meeting room",
+      "description": "Zoom Room audio cutting out intermittently during meetings. External participants cannot hear room clearly. Affecting client calls.",
+      "category": "Hardware Issue",
+      "subcategory": "Audio Problem",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "2 - Medium",
+      "state": "Work in Progress",
+      "assigned_to": "av-support@company.com",
+      "caller_id": "meeting.support@company.com",
+      "opened_by": "facilities@company.com",
+      "opened_at": "2024-01-15T13:00:00Z",
+      "contact_type": "Walk-in",
+      "location": "Building B - Conference Room 204",
+      "department": "Facilities",
+      "business_service": "Conference Room Technology",
+      "configuration_item": "Zoom Room BR-204",
+      "knowledge_articles": ["KB018901", "KB018234"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T13:00:00Z",
+          "user": "facilities@company.com",
+          "note": "Conference room users reporting audio cutting out during Zoom meetings"
+        },
+        {
+          "timestamp": "2024-01-15T13:30:00Z",
+          "user": "av-support@company.com",
+          "note": "Testing microphone array and audio processing unit. Checking cable connections."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001019",
+      "number": "CS0001019",
+      "short_description": "Payroll system data export failure",
+      "description": "Weekly payroll export to banking system failing with 'invalid file format' error. Payroll processing delayed, affecting employee payments.",
+      "category": "Application Issue",
+      "subcategory": "Data Export",
+      "priority": "1 - Critical",
+      "urgency": "1 - Critical",
+      "impact": "1 - High",
+      "state": "Escalated",
+      "assigned_to": "payroll-support@company.com",
+      "caller_id": "payroll.manager@company.com",
+      "opened_by": "payroll.manager@company.com",
+      "opened_at": "2024-01-15T11:00:00Z",
+      "contact_type": "Phone",
+      "location": "Building A - Floor 1",
+      "department": "Payroll",
+      "business_service": "Payroll System",
+      "configuration_item": "ADP Payroll Interface",
+      "knowledge_articles": ["KB019012", "KB019345"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T11:00:00Z",
+          "user": "payroll.manager@company.com",
+          "note": "Payroll export failing. Bank deadline is 5 PM today for Friday payments."
+        },
+        {
+          "timestamp": "2024-01-15T11:30:00Z",
+          "user": "payroll-support@company.com",
+          "note": "Investigating file format changes. Escalating to ADP vendor support."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001020",
+      "number": "CS0001020",
+      "short_description": "External website integration timeout errors",
+      "description": "Customer portal integration with external shipping API timing out. Order status updates failing, customers unable to track shipments.",
+      "category": "Integration Issue",
+      "subcategory": "API Timeout",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "2 - Medium",
+      "state": "In Progress",
+      "assigned_to": "integration-team@company.com",
+      "caller_id": "ecommerce@company.com",
+      "opened_by": "web.developer@company.com",
+      "opened_at": "2024-01-15T09:00:00Z",
+      "contact_type": "Email",
+      "location": "Building B - Floor 3",
+      "department": "E-commerce",
+      "business_service": "Customer Portal",
+      "configuration_item": "Shipping API Gateway",
+      "knowledge_articles": ["KB020123", "KB020456"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T09:00:00Z",
+          "user": "web.developer@company.com",
+          "note": "Shipping API calls timing out after 30 seconds. Multiple customers reporting missing tracking info."
+        },
+        {
+          "timestamp": "2024-01-15T09:45:00Z",
+          "user": "integration-team@company.com",
+          "note": "Investigating network connectivity and API endpoint performance. Contacting shipping vendor."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001021",
+      "number": "CS0001021",
+      "short_description": "Antivirus software update causing system slowdown",
+      "description": "Recent antivirus definition update causing significant performance impact. Workstations taking 5+ minutes to boot, applications slow to launch.",
+      "category": "Software Issue",
+      "subcategory": "Performance Impact",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "1 - High",
+      "state": "Work in Progress",
+      "assigned_to": "security-operations@company.com",
+      "caller_id": "help.desk@company.com",
+      "opened_by": "desktop.support@company.com",
+      "opened_at": "2024-01-15T07:45:00Z",
+      "contact_type": "Internal",
+      "location": "Multiple Buildings",
+      "department": "IT Operations",
+      "business_service": "Endpoint Security",
+      "configuration_item": "McAfee Endpoint Protection",
+      "knowledge_articles": ["KB021234", "KB021567"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T07:45:00Z",
+          "user": "desktop.support@company.com",
+          "note": "Multiple users reporting slow performance after weekend antivirus updates"
+        },
+        {
+          "timestamp": "2024-01-15T08:30:00Z",
+          "user": "security-operations@company.com",
+          "note": "Investigating recent definition updates. May need to roll back or adjust scanning policies."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001022",
+      "number": "CS0001022",
+      "short_description": "Cloud storage synchronization errors",
+      "description": "OneDrive failing to sync files across multiple user accounts. 'Sync pending' status showing for 24+ hours without progress.",
+      "category": "Cloud Issue",
+      "subcategory": "Sync Problem",
+      "priority": "3 - Moderate",
+      "urgency": "3 - Medium",
+      "impact": "2 - Medium",
+      "state": "Awaiting Vendor",
+      "assigned_to": "cloud-services@company.com",
+      "caller_id": "multiple.users@company.com",
+      "opened_by": "it.helpdesk@company.com",
+      "opened_at": "2024-01-14T16:30:00Z",
+      "contact_type": "Multiple",
+      "location": "Multiple Locations",
+      "department": "IT Services",
+      "business_service": "Cloud Storage",
+      "configuration_item": "OneDrive for Business",
+      "knowledge_articles": ["KB022345", "KB022678"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-14T16:30:00Z",
+          "user": "it.helpdesk@company.com",
+          "note": "Multiple reports of OneDrive sync issues. Files not updating across devices."
+        },
+        {
+          "timestamp": "2024-01-15T08:00:00Z",
+          "user": "cloud-services@company.com",
+          "note": "Investigating Microsoft 365 service status. Checking for regional outages or known issues."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001023",
+      "number": "CS0001023",
+      "short_description": "Database backup job failing nightly",
+      "description": "Automated database backup job failing for 3 consecutive nights. Error: 'Insufficient disk space'. Critical data at risk.",
+      "category": "Backup Issue",
+      "subcategory": "Job Failure",
+      "priority": "1 - Critical",
+      "urgency": "2 - High",
+      "impact": "1 - High",
+      "state": "Work in Progress",
+      "assigned_to": "backup-operations@company.com",
+      "caller_id": "monitoring@company.com",
+      "opened_by": "backup.monitor@company.com",
+      "opened_at": "2024-01-15T03:00:00Z",
+      "contact_type": "Alert",
+      "location": "Data Center - Backup Systems",
+      "department": "IT Operations",
+      "business_service": "Database Backup",
+      "configuration_item": "Production Database Cluster",
+      "knowledge_articles": ["KB023456", "KB023789"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T03:00:00Z",
+          "user": "backup.monitor@company.com",
+          "note": "Third consecutive backup failure. Disk space on backup target at 98% capacity."
+        },
+        {
+          "timestamp": "2024-01-15T08:00:00Z",
+          "user": "backup-operations@company.com",
+          "note": "Cleaning old backup files and investigating additional storage options. Critical priority."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001024",
+      "number": "CS0001024",
+      "short_description": "Phone system voicemail delivery delays",
+      "description": "Voicemail notifications delayed by 2-4 hours. Customer callbacks being missed due to late notification delivery to sales team.",
+      "category": "Telecom Issue",
+      "subcategory": "Voicemail Problem",
+      "priority": "2 - High",
+      "urgency": "2 - High",
+      "impact": "2 - Medium",
+      "state": "Escalated",
+      "assigned_to": "telecom-support@company.com",
+      "caller_id": "sales.director@company.com",
+      "opened_by": "sales.coordinator@company.com",
+      "opened_at": "2024-01-15T10:00:00Z",
+      "contact_type": "Phone",
+      "location": "Building B - Floor 3",
+      "department": "Sales",
+      "business_service": "Phone System",
+      "configuration_item": "Cisco Unity Voice Mail",
+      "knowledge_articles": ["KB024567", "KB024890"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-15T10:00:00Z",
+          "user": "sales.coordinator@company.com",
+          "note": "Sales team missing customer callbacks. Voicemail notifications coming hours late."
+        },
+        {
+          "timestamp": "2024-01-15T10:30:00Z",
+          "user": "telecom-support@company.com",
+          "note": "Investigating email integration and notification service. Escalating to Cisco support."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    },
+    {
+      "case_id": "CS0001025",
+      "number": "CS0001025",
+      "short_description": "Legacy application compatibility issue with new OS",
+      "description": "Critical business application incompatible with Windows 11 upgrade. Application crashes on startup. No alternative software available.",
+      "category": "Compatibility Issue",
+      "subcategory": "OS Upgrade",
+      "priority": "2 - High",
+      "urgency": "3 - Medium",
+      "impact": "1 - High",
+      "state": "Research",
+      "assigned_to": "application-team@company.com",
+      "caller_id": "operations.manager@company.com",
+      "opened_by": "desktop.engineer@company.com",
+      "opened_at": "2024-01-14T11:00:00Z",
+      "contact_type": "Email",
+      "location": "Building A - Floor 2",
+      "department": "Operations",
+      "business_service": "Business Applications",
+      "configuration_item": "Legacy Manufacturing System",
+      "knowledge_articles": ["KB025678", "KB025901"],
+      "work_notes": [
+        {
+          "timestamp": "2024-01-14T11:00:00Z",
+          "user": "desktop.engineer@company.com",
+          "note": "Manufacturing application crashes on Windows 11. Critical for production planning."
+        },
+        {
+          "timestamp": "2024-01-15T09:00:00Z",
+          "user": "application-team@company.com",
+          "note": "Researching compatibility modes and virtualization options. Contacting software vendor."
+        }
+      ],
+      "resolution_code": null,
+      "resolution_notes": null,
+      "closed_at": null,
+      "resolved_at": null,
+      "customer_satisfaction": null
+    }
+  ]
+}

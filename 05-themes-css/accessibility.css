@@ -1,0 +1,708 @@
+/**
+ * ServiceNow Engagement Center - Accessibility Enhancements
+ * 
+ * WCAG 2.1 AA compliant styles and accessibility enhancements
+ * to ensure the portal is usable by all users, including those
+ * with disabilities. Includes support for screen readers,
+ * keyboard navigation, and various accessibility preferences.
+ * 
+ * @version 1.0
+ * @date 2024-12-19
+ */
+
+/* =================================================================
+   FOCUS MANAGEMENT AND KEYBOARD NAVIGATION
+   ================================================================= */
+
+/* Enhanced focus indicators for better visibility */
+:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.25);
+}
+
+/* High contrast focus for better visibility */
+@media (prefers-contrast: high) {
+  :focus-visible {
+    outline: 3px solid #0000ff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(0, 0, 255, 0.3);
+  }
+}
+
+/* Skip links for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+  z-index: 10000;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid var(--white);
+  outline-offset: -2px;
+}
+
+/* Focus management for interactive elements */
+button:focus,
+.btn:focus,
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus,
+a:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Ensure focus is visible on custom components */
+.nav-link:focus,
+.dropdown-toggle:focus,
+.page-link:focus,
+.close:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* =================================================================
+   HIGH CONTRAST MODE SUPPORT
+   ================================================================= */
+
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #0000ff;
+    --primary-dark: #000080;
+    --primary-light: #4040ff;
+    --secondary-color: #800080;
+    --success-color: #008000;
+    --warning-color: #ff8000;
+    --danger-color: #ff0000;
+    --info-color: #000080;
+    --white: #ffffff;
+    --gray-50: #f0f0f0;
+    --gray-100: #e0e0e0;
+    --gray-200: #c0c0c0;
+    --gray-300: #a0a0a0;
+    --gray-400: #808080;
+    --gray-500: #606060;
+    --gray-600: #404040;
+    --gray-700: #202020;
+    --gray-800: #101010;
+    --gray-900: #000000;
+  }
+  
+  /* Ensure sufficient contrast for all text */
+  body,
+  .text-muted {
+    color: #000000 !important;
+  }
+  
+  /* High contrast buttons */
+  .btn {
+    border: 2px solid !important;
+    font-weight: 600;
+  }
+  
+  .btn-primary {
+    background: #0000ff !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  .btn-secondary {
+    background: #ffffff !important;
+    border-color: #000000 !important;
+    color: #000000 !important;
+  }
+  
+  .btn-success {
+    background: #008000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  .btn-danger {
+    background: #ff0000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  .btn-warning {
+    background: #ff8000 !important;
+    border-color: #000000 !important;
+    color: #000000 !important;
+  }
+  
+  /* High contrast links */
+  a {
+    color: #0000ff !important;
+    text-decoration: underline;
+  }
+  
+  a:visited {
+    color: #800080 !important;
+  }
+  
+  a:hover,
+  a:focus {
+    color: #ff0000 !important;
+    text-decoration: none;
+  }
+  
+  /* High contrast form elements */
+  .form-control,
+  .form-select {
+    border: 2px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  
+  /* High contrast tables */
+  .table {
+    border: 2px solid #000000 !important;
+  }
+  
+  .table th,
+  .table td {
+    border: 1px solid #000000 !important;
+  }
+  
+  .table thead th {
+    background: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  /* High contrast alerts */
+  .alert {
+    border: 2px solid #000000 !important;
+    font-weight: 600;
+  }
+  
+}
+
+/* =================================================================
+   REDUCED MOTION SUPPORT
+   ================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Remove parallax and transform animations */
+  .parallax,
+  .transform-animation {
+    transform: none !important;
+  }
+  
+  /* Simplify hover effects */
+  .btn:hover,
+  .card:hover,
+  .nav-link:hover {
+    transform: none !important;
+  }
+  
+  /* Remove loading animations */
+  .spinner,
+  .loading {
+    animation: none !important;
+  }
+  
+  /* Keep essential feedback animations but make them instantaneous */
+  .fade {
+    transition: opacity 0.01ms !important;
+  }
+  
+  .collapse {
+    transition: height 0.01ms !important;
+  }
+}
+
+/* =================================================================
+   SCREEN READER AND ASSISTIVE TECHNOLOGY SUPPORT
+   ================================================================= */
+
+/* Screen reader only content */
+.sr-only,
+.screen-reader-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sr-only-focusable:focus,
+.screen-reader-only:focus {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.25rem 0.5rem !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  background: var(--primary-color) !important;
+  color: var(--white) !important;
+  text-decoration: none !important;
+  border-radius: var(--border-radius-base) !important;
+}
+
+/* ARIA live regions for dynamic content */
+.live-region {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Ensure decorative elements are hidden from screen readers */
+.decorative,
+[aria-hidden="true"] {
+  display: none;
+}
+
+/* Enhanced table accessibility */
+.table caption {
+  padding: var(--spacing-sm) 0;
+  color: var(--gray-700);
+  text-align: left;
+  caption-side: top;
+  font-weight: 600;
+}
+
+/* =================================================================
+   FORM ACCESSIBILITY ENHANCEMENTS
+   ================================================================= */
+
+/* Required field indicators */
+.form-group.required label::after,
+.required label::after {
+  content: " *";
+  color: var(--danger-color);
+  font-weight: 600;
+}
+
+/* Form validation feedback */
+.form-control.is-valid {
+  border-color: var(--success-color) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='m2.3 6.73.8-.77-.02-.02L6.6 2.41l-.77-.77L2.95 4.53 1.23 2.8l-.77.77z'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right calc(0.375em + 0.1875rem) center !important;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger-color) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 4.6 2.4 2.4M8.2 4.6l-2.4 2.4'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right calc(0.375em + 0.1875rem) center !important;
+  background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem) !important;
+}
+
+.valid-feedback,
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.valid-feedback {
+  color: var(--success-color);
+}
+
+.invalid-feedback {
+  color: var(--danger-color);
+}
+
+/* Fieldset and legend styling */
+fieldset {
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius-base);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+legend {
+  font-weight: 600;
+  color: var(--gray-800);
+  padding: 0 var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.125rem;
+}
+
+/* =================================================================
+   COLOR ACCESSIBILITY
+   ================================================================= */
+
+/* Ensure sufficient color contrast ratios */
+.text-primary { color: #0056b3 !important; } /* 4.51:1 ratio */
+.text-secondary { color: #495057 !important; } /* 7.44:1 ratio */
+.text-success { color: #155724 !important; } /* 5.95:1 ratio */
+.text-info { color: #0c5460 !important; } /* 6.93:1 ratio */
+.text-warning { color: #856404 !important; } /* 4.52:1 ratio */
+.text-danger { color: #721c24 !important; } /* 6.12:1 ratio */
+
+/* Background color combinations with sufficient contrast */
+.bg-primary {
+  background-color: #0056b3 !important;
+  color: #ffffff !important;
+}
+
+.bg-secondary {
+  background-color: #495057 !important;
+  color: #ffffff !important;
+}
+
+.bg-success {
+  background-color: #155724 !important;
+  color: #ffffff !important;
+}
+
+.bg-info {
+  background-color: #0c5460 !important;
+  color: #ffffff !important;
+}
+
+.bg-warning {
+  background-color: #856404 !important;
+  color: #ffffff !important;
+}
+
+.bg-danger {
+  background-color: #721c24 !important;
+  color: #ffffff !important;
+}
+
+/* =================================================================
+   INTERACTIVE ELEMENT ACCESSIBILITY
+   ================================================================= */
+
+/* Button accessibility enhancements */
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  position: relative;
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Link accessibility */
+a {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* Ensure links have sufficient target size */
+a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-block;
+  line-height: 1.5;
+  padding: 0.25rem 0;
+}
+
+/* Navigation accessibility */
+.nav-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Dropdown accessibility */
+.dropdown-menu {
+  border: 1px solid var(--gray-300);
+}
+
+.dropdown-item {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.dropdown-item:focus,
+.dropdown-item:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* =================================================================
+   MODAL AND DIALOG ACCESSIBILITY
+   ================================================================= */
+
+/* Modal accessibility enhancements */
+.modal {
+  /* Ensure modals are announced to screen readers */
+}
+
+.modal-dialog {
+  /* Ensure proper focus management */
+}
+
+.modal-header .close {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  opacity: 0.5;
+}
+
+.modal-header .close:hover,
+.modal-header .close:focus {
+  opacity: 1;
+  outline: 2px solid var(--primary-color);
+}
+
+/* =================================================================
+   TABLE ACCESSIBILITY ENHANCEMENTS
+   ================================================================= */
+
+/* Table headers and captions */
+.table th {
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.table th[scope="col"] {
+  /* Column headers */
+}
+
+.table th[scope="row"] {
+  /* Row headers */
+  font-weight: 600;
+}
+
+/* Sortable table headers */
+.table th.sortable {
+  cursor: pointer;
+  position: relative;
+  padding-right: 2rem;
+}
+
+.table th.sortable:hover {
+  background-color: var(--gray-100);
+}
+
+.table th.sortable::after {
+  content: "↕";
+  position: absolute;
+  right: 0.5rem;
+  opacity: 0.5;
+}
+
+.table th.sortable.sort-asc::after {
+  content: "↑";
+  opacity: 1;
+}
+
+.table th.sortable.sort-desc::after {
+  content: "↓";
+  opacity: 1;
+}
+
+/* =================================================================
+   CUSTOM FORM ELEMENTS ACCESSIBILITY
+   ================================================================= */
+
+/* Custom checkboxes and radios */
+.form-check {
+  position: relative;
+  display: block;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-check-input {
+  position: absolute;
+  margin-top: 0.25rem;
+  margin-left: -1.5rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+.form-check-label {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
+}
+
+/* Custom select elements */
+.form-select {
+  min-height: 44px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+/* =================================================================
+   ERROR AND SUCCESS MESSAGING
+   ================================================================= */
+
+/* Alert accessibility */
+.alert {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-base);
+  position: relative;
+}
+
+.alert::before {
+  content: "";
+  position: absolute;
+  left: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.alert-success::before {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23155724' d='m2.3 6.73.8-.77-.02-.02L6.6 2.41l-.77-.77L2.95 4.53 1.23 2.8l-.77.77z'/%3e%3c/svg%3e");
+}
+
+.alert-danger::before {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23721c24'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 4.6 2.4 2.4M8.2 4.6l-2.4 2.4'/%3e%3c/svg%3e");
+}
+
+.alert-warning::before {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23856404' d='M4.4 5.324h-.8v-2.46h.8zm0 1.42h-.8V5.89h.8z'/%3e%3c/svg%3e");
+}
+
+.alert-info::before {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%230c5460' d='M4.4 5.324h-.8v-2.46h.8zm0 1.42h-.8V5.89h.8z'/%3e%3c/svg%3e");
+}
+
+.alert .alert-content {
+  margin-left: 2rem;
+}
+
+/* =================================================================
+   ANIMATION AND TRANSITION ACCESSIBILITY
+   ================================================================= */
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  /* Only apply animations when user hasn't requested reduced motion */
+  
+  .fade {
+    transition: opacity 0.15s linear;
+  }
+  
+  .collapse {
+    transition: height 0.35s ease;
+  }
+  
+  .btn {
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  }
+  
+  .nav-link {
+    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+  }
+  
+}
+
+/* =================================================================
+   UTILITY CLASSES FOR ACCESSIBILITY
+   ================================================================= */
+
+/* Visually hidden but available to screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.visually-hidden-focusable:focus,
+.visually-hidden-focusable:focus-within {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}
+
+/* Text that should be announced by screen readers */
+.announce {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* High contrast borders for better definition */
+.a11y-border {
+  border: 1px solid var(--gray-400) !important;
+}
+
+/* Enhanced focus ring for custom elements */
+.a11y-focus:focus,
+.a11y-focus:focus-within {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.25);
+}

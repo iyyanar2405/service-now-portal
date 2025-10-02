@@ -1,0 +1,323 @@
+{
+  "metadata": {
+    "generated_date": "2024-01-15T10:00:00Z",
+    "version": "1.0",
+    "environment": "test",
+    "description": "Sample knowledge base articles for ServiceNow Customer Service Portal testing",
+    "total_articles": 20,
+    "data_classification": "test_data_only",
+    "categories": ["IT Support", "HR Policies", "General Information", "Troubleshooting", "How-To Guides"]
+  },
+  "sample_knowledge": [
+    {
+      "article_id": "KB001001",
+      "number": "KB001001",
+      "sys_id": "kb1a2b3c4d5e6f7890123456",
+      "title": "How to Reset Your Password",
+      "short_description": "Step-by-step guide for resetting your company password",
+      "text": "# Password Reset Instructions\n\n## Self-Service Password Reset\n\n1. **Go to the login page** at https://portal.company.com\n2. **Click \"Forgot Password?\"** below the login fields\n3. **Enter your email address** associated with your account\n4. **Check your email** for the reset link (may take 5-10 minutes)\n5. **Click the reset link** in the email\n6. **Create a new password** that meets the requirements:\n   - At least 8 characters long\n   - Contains uppercase and lowercase letters\n   - Includes at least one number\n   - Contains at least one special character (!@#$%^&*)\n\n## If Self-Service Doesn't Work\n\nContact the IT Help Desk:\n- **Phone**: 555-HELP (4357)\n- **Email**: helpdesk@company.com\n- **Portal**: Submit a case through the service portal\n\n## Password Requirements\n\n- **Length**: Minimum 8 characters\n- **Complexity**: Must include:\n  - Uppercase letters (A-Z)\n  - Lowercase letters (a-z)\n  - Numbers (0-9)\n  - Special characters (!@#$%^&*)\n- **History**: Cannot reuse last 12 passwords\n- **Expiration**: Passwords expire every 90 days\n\n## Security Tips\n\n- Never share your password with others\n- Use a unique password for your work account\n- Consider using a password manager\n- Enable multi-factor authentication when available",
+      "category": "IT Support",
+      "subcategory": "Account Management",
+      "topic": "Password Management",
+      "workflow_state": "Published",
+      "valid": true,
+      "published": "2023-01-15T09:00:00Z",
+      "updated": "2024-01-10T14:30:00Z",
+      "created_by": "admin.portal",
+      "owned_by": "it.support",
+      "author": "John Smith",
+      "kb_knowledge_base": "IT Self Service",
+      "kb_category": "Account Access",
+      "rating": 4.8,
+      "views": 1250,
+      "helpful_count": 456,
+      "not_helpful_count": 12,
+      "tags": ["password", "reset", "login", "account", "security"],
+      "related_articles": ["KB001002", "KB001003", "KB001004"],
+      "attachments": [],
+      "approval_status": "approved",
+      "review_date": "2024-04-15T09:00:00Z"
+    },
+    {
+      "article_id": "KB001002",
+      "number": "KB001002",
+      "sys_id": "kb2b3c4d5e6f7890123456a1",
+      "title": "Setting Up Multi-Factor Authentication (MFA)",
+      "short_description": "Complete guide to enable and configure MFA for your account",
+      "text": "# Multi-Factor Authentication Setup\n\n## Why Use MFA?\n\nMulti-factor authentication adds an extra layer of security to your account by requiring both your password and a second verification method.\n\n## Setup Instructions\n\n### Step 1: Access Security Settings\n1. Log into the company portal\n2. Click your profile icon in the top right\n3. Select \"Security Settings\"\n4. Click \"Enable Multi-Factor Authentication\"\n\n### Step 2: Choose Your Method\n\n**Option A: Mobile App (Recommended)**\n1. Download Microsoft Authenticator or Google Authenticator\n2. Open the app and tap \"Add Account\"\n3. Scan the QR code displayed on screen\n4. Enter the 6-digit code from your app\n\n**Option B: SMS Text Messages**\n1. Select \"Text Message\" as your method\n2. Enter your mobile phone number\n3. Click \"Send Verification Code\"\n4. Enter the code received via SMS\n\n**Option C: Phone Call**\n1. Select \"Phone Call\" as your method\n2. Enter your phone number\n3. Click \"Call Me\"\n4. Answer the call and follow the prompts\n\n### Step 3: Save Backup Codes\n1. After setup, you'll see 10 backup codes\n2. **Save these codes** in a secure location\n3. Each code can only be used once\n4. Use backup codes if your primary method isn't available\n\n## Using MFA Daily\n\n1. Enter your username and password as usual\n2. You'll be prompted for your second factor\n3. Check your authenticator app, SMS, or answer the call\n4. Enter the verification code\n5. Click \"Verify and Sign In\"\n\n## Troubleshooting\n\n**App not generating codes?**\n- Check your phone's date/time settings\n- Ensure the app is updated\n- Try removing and re-adding your account\n\n**Lost your phone?**\n- Use one of your backup codes\n- Contact IT to reset your MFA settings\n\n**SMS not arriving?**\n- Check for cellular signal\n- Verify your phone number is correct\n- Try the phone call option instead\n\n## Getting Help\n\nIf you need assistance with MFA setup:\n- **IT Help Desk**: 555-HELP (4357)\n- **Email**: security@company.com\n- **Portal**: Submit a security assistance request",
+      "category": "IT Support", 
+      "subcategory": "Security",
+      "topic": "Multi-Factor Authentication",
+      "workflow_state": "Published",
+      "valid": true,
+      "published": "2023-02-01T09:00:00Z",
+      "updated": "2024-01-05T16:15:00Z",
+      "created_by": "security.team",
+      "owned_by": "security.team",
+      "author": "Rachel Kim",
+      "kb_knowledge_base": "IT Security",
+      "kb_category": "Account Security",
+      "rating": 4.7,
+      "views": 890,
+      "helpful_count": 334,
+      "not_helpful_count": 8,
+      "tags": ["mfa", "security", "authentication", "mobile", "setup"],
+      "related_articles": ["KB001001", "KB001005", "KB002001"],
+      "attachments": [
+        {
+          "name": "MFA_Setup_Screenshots.pdf",
+          "size": "2.3 MB",
+          "type": "application/pdf"
+        }
+      ],
+      "approval_status": "approved",
+      "review_date": "2024-05-01T09:00:00Z"
+    },
+    {
+      "article_id": "KB002001",
+      "number": "KB002001",
+      "sys_id": "kb3c4d5e6f7890123456a1b2",
+      "title": "How to Submit a Service Request",
+      "short_description": "Guide for creating and tracking service requests through the portal",
+      "text": "# Creating Service Requests\n\n## What is a Service Request?\n\nA service request is a formal request for something to be provided - such as:\n- New software installation\n- Hardware provisioning  \n- Access to systems or applications\n- Account modifications\n- Training requests\n\n## How to Submit a Request\n\n### Method 1: Service Portal (Recommended)\n\n1. **Log into** the Service Portal at https://portal.company.com\n2. **Click \"Request Something\"** on the homepage\n3. **Browse categories** or use the search bar to find what you need\n4. **Select the service** you want to request\n5. **Fill out the form** with required information\n6. **Attach files** if necessary (screenshots, documents, etc.)\n7. **Review your request** and click \"Submit\"\n\n### Method 2: Email\n\nSend an email to servicedesk@company.com with:\n- Clear subject line describing your request\n- Detailed description of what you need\n- Business justification (if required)\n- Preferred timeline\n- Your contact information\n\n### Method 3: Phone\n\nCall the Service Desk at 555-HELP (4357)\n- Have your employee ID ready\n- Clearly describe what you need\n- Provide business justification\n- The agent will create the request for you\n\n## Common Service Requests\n\n### Software Requests\n- **Adobe Creative Suite**: Requires manager approval\n- **Microsoft Project**: Requires cost center approval\n- **Specialized Software**: Requires business justification\n\n### Hardware Requests\n- **Laptop/Desktop**: Specify requirements and timeline\n- **Monitor**: Include size and resolution preferences\n- **Mobile Device**: Requires manager and security approval\n\n### Access Requests\n- **System Access**: Specify which system and level needed\n- **Shared Drives**: Provide folder path and access type\n- **Applications**: Include business justification\n\n## Request Status Tracking\n\n### Portal Tracking\n1. Log into the Service Portal\n2. Click \"My Requests\" in the top menu\n3. View status of all your requests\n4. Click on any request to see detailed updates\n\n### Status Meanings\n- **Submitted**: Request received and queued\n- **In Progress**: Actively being worked on\n- **Waiting for Approval**: Requires manager/budget approval\n- **Waiting for User**: Additional information needed from you\n- **Resolved**: Work completed, awaiting your confirmation\n- **Closed**: Request completed and confirmed\n\n### Email Notifications\nYou'll receive emails when:\n- Request is submitted (confirmation)\n- Status changes\n- Additional information is needed\n- Request is completed\n\n## Tips for Faster Processing\n\n1. **Be Specific**: Provide detailed requirements and timeline\n2. **Include Justification**: Explain why you need the service\n3. **Attach Documentation**: Include relevant files or screenshots\n4. **Respond Quickly**: Reply promptly to any questions\n5. **Check Status**: Monitor your request progress regularly\n\n## Getting Help\n\nIf you need help with service requests:\n- **Service Desk**: 555-HELP (4357)\n- **Email**: servicedesk@company.com\n- **Chat**: Available 8 AM - 6 PM via the portal\n- **Walk-in**: IT Service Desk, Building A, Room 101\n\n## Approval Requirements\n\n### Manager Approval Required:\n- Software purchases over $100\n- Hardware requests\n- System access requests\n- Training requests\n\n### Budget Approval Required:\n- Software purchases over $500\n- Hardware over $1,000\n- External training courses\n- Consulting services\n\n### Security Approval Required:\n- Administrative access requests\n- VPN access for external users\n- Remote access tools\n- Cloud service requests",
+      "category": "General Information",
+      "subcategory": "Service Requests",
+      "topic": "Request Process",
+      "workflow_state": "Published",
+      "valid": true,
+      "published": "2023-01-20T09:00:00Z",
+      "updated": "2024-01-12T11:45:00Z",
+      "created_by": "service.manager",
+      "owned_by": "service.desk",
+      "author": "Lisa Wang",
+      "kb_knowledge_base": "Service Management",
+      "kb_category": "Service Requests",
+      "rating": 4.9,
+      "views": 2100,
+      "helpful_count": 789,
+      "not_helpful_count": 15,
+      "tags": ["service request", "portal", "tracking", "approval", "process"],
+      "related_articles": ["KB002002", "KB003001", "KB004001"],
+      "attachments": [
+        {
+          "name": "Service_Request_Process_Flow.png",
+          "size": "856 KB",
+          "type": "image/png"
+        }
+      ],
+      "approval_status": "approved",
+      "review_date": "2024-04-20T09:00:00Z"
+    },
+    {
+      "article_id": "KB003001",
+      "number": "KB003001", 
+      "sys_id": "kb4d5e6f7890123456a1b2c3",
+      "title": "VPN Connection Setup and Troubleshooting",
+      "short_description": "Complete guide for connecting to the company VPN and resolving common issues",
+      "text": "# VPN Connection Guide\n\n## What is VPN?\n\nVPN (Virtual Private Network) allows you to securely connect to the company network from remote locations, enabling access to internal resources as if you were in the office.\n\n## Initial Setup\n\n### Windows Setup\n\n1. **Download the VPN Client**\n   - Go to https://portal.company.com/vpn\n   - Download \"Cisco AnyConnect\"\n   - Run the installer as administrator\n\n2. **Configure Connection**\n   - Open Cisco AnyConnect\n   - Enter server address: `vpn.company.com`\n   - Click \"Connect\"\n   - Enter your company username and password\n   - Complete MFA verification if prompted\n\n### Mac Setup\n\n1. **Download and Install**\n   - Visit the portal VPN page\n   - Download \"Cisco AnyConnect for Mac\"\n   - Install the application\n\n2. **Connect**\n   - Launch AnyConnect from Applications\n   - Enter `vpn.company.com` as the server\n   - Authenticate with your credentials\n\n### Mobile Setup (iOS/Android)\n\n1. **Install App**\n   - Download \"Cisco AnyConnect\" from app store\n   - Allow VPN configuration permissions\n\n2. **Add Connection**\n   - Tap \"Add VPN Connection\"\n   - Description: \"Company VPN\"\n   - Server Address: `vpn.company.com`\n   - Save and connect\n\n## Daily Connection Process\n\n1. **Open AnyConnect**\n2. **Click Connect** (server should be remembered)\n3. **Enter Credentials**:\n   - Username: Your company username\n   - Password: Your current password\n4. **Complete MFA**: Respond to authenticator or SMS\n5. **Verify Connection**: Look for \"Connected\" status\n\n## Troubleshooting Common Issues\n\n### \"Connection Failed\" Error\n\n**Possible Causes:**\n- Internet connectivity issues\n- Incorrect server address\n- Firewall blocking VPN\n\n**Solutions:**\n1. Check your internet connection\n2. Verify server address is `vpn.company.com`\n3. Try connecting from different network\n4. Contact IT if corporate firewall is blocking\n\n### \"Authentication Failed\" Error\n\n**Possible Causes:**\n- Incorrect username/password\n- Account locked or expired\n- MFA issues\n\n**Solutions:**\n1. Verify your credentials are correct\n2. Try resetting your password\n3. Check if account is locked (contact IT)\n4. Ensure MFA device is working\n\n### Slow VPN Performance\n\n**Possible Causes:**\n- Network congestion\n- Distance from VPN server\n- Background applications\n\n**Solutions:**\n1. Close unnecessary applications\n2. Test different times of day\n3. Check local internet speed\n4. Try wired connection instead of WiFi\n\n### Can't Access Internal Resources\n\n**Possible Causes:**\n- Split tunneling configuration\n- DNS resolution issues\n- Firewall rules\n\n**Solutions:**\n1. Disconnect and reconnect VPN\n2. Clear DNS cache (`ipconfig /flushdns` on Windows)\n3. Try accessing by IP address instead of hostname\n4. Contact IT for firewall rule verification\n\n## Security Best Practices\n\n### While Connected\n- **Always disconnect** when finished working\n- **Avoid public WiFi** for sensitive work when possible\n- **Keep client updated** - install updates when prompted\n- **Don't share credentials** - VPN access is personal\n\n### What NOT to Do\n- Don't use VPN for personal activities\n- Don't connect from untrusted devices\n- Don't save passwords on shared computers\n- Don't leave VPN connected when not working\n\n## Performance Optimization\n\n### For Better Speed\n1. **Close streaming services** (Netflix, YouTube, etc.)\n2. **Pause cloud backups** (OneDrive, Google Drive)\n3. **Use wired connection** when possible\n4. **Connect during off-peak hours** (early morning/late evening)\n\n### Bandwidth Usage\n- **Video calls**: Use high bandwidth\n- **File transfers**: Can be slow over VPN\n- **Email/browsing**: Minimal impact\n- **Large downloads**: Consider scheduling\n\n## Alternative Access Methods\n\n### If VPN Doesn't Work\n\n1. **Web-based Applications**\n   - Many apps available via web browser\n   - Access via https://portal.company.com\n\n2. **Remote Desktop**\n   - Connect to office computer remotely\n   - Contact IT for setup assistance\n\n3. **Mobile Applications**\n   - Company mobile apps for common tasks\n   - Email, calendar, documents available\n\n## Getting Support\n\n### Self-Help Resources\n- **VPN Status Page**: Check for known outages\n- **Speed Test**: Test VPN performance\n- **Connection Logs**: Available in AnyConnect diagnostics\n\n### Contact IT Support\n- **Phone**: 555-HELP (4357)\n- **Email**: vpnsupport@company.com\n- **Portal**: Submit VPN support request\n- **Emergency**: 555-IT-HELP for critical connectivity\n\n### Information to Provide\nWhen contacting support, include:\n- Operating system and version\n- AnyConnect version\n- Error messages (exact text)\n- When the issue started\n- What you were trying to access\n- Your location/network type\n\n## Approved Usage Policy\n\n### Acceptable Use\n- Accessing company email and applications\n- Working on company documents and systems\n- Participating in video conferences\n- Standard business activities\n\n### Prohibited Activities\n- Personal streaming or downloads\n- Gaming or entertainment\n- Illegal or inappropriate content\n- Sharing access with others\n- Using untrusted devices\n\nViolation of VPN policy may result in access suspension and disciplinary action.",
+      "category": "IT Support",
+      "subcategory": "Remote Access",
+      "topic": "VPN",
+      "workflow_state": "Published",
+      "valid": true,
+      "published": "2023-03-01T09:00:00Z",
+      "updated": "2024-01-08T13:20:00Z",
+      "created_by": "network.admin",
+      "owned_by": "network.team",
+      "author": "James Thompson",
+      "kb_knowledge_base": "IT Infrastructure",
+      "kb_category": "Remote Access",
+      "rating": 4.6,
+      "views": 1560,
+      "helpful_count": 567,
+      "not_helpful_count": 23,
+      "tags": ["vpn", "remote access", "cisco", "anyconnect", "troubleshooting"],
+      "related_articles": ["KB003002", "KB001002", "KB005001"],
+      "attachments": [
+        {
+          "name": "VPN_Setup_Guide_Windows.pdf",
+          "size": "3.2 MB",
+          "type": "application/pdf"
+        },
+        {
+          "name": "VPN_Setup_Guide_Mac.pdf", 
+          "size": "2.8 MB",
+          "type": "application/pdf"
+        }
+      ],
+      "approval_status": "approved",
+      "review_date": "2024-06-01T09:00:00Z"
+    },
+    {
+      "article_id": "KB004001",
+      "number": "KB004001",
+      "sys_id": "kb5e6f7890123456a1b2c3d4",
+      "title": "Employee Benefits Overview",
+      "short_description": "Comprehensive guide to company benefits, enrollment, and contact information",
+      "text": "# Employee Benefits Guide\n\n## Benefits Overview\n\nACME Corporation offers comprehensive benefits to support you and your family's health, financial security, and work-life balance.\n\n## Health Insurance\n\n### Medical Plans\n\n**Plan Options:**\n- **Basic Plan**: Lower premium, higher deductible\n- **Premium Plan**: Higher premium, lower deductible  \n- **Family Plan**: Coverage for spouse and dependents\n\n**Coverage Includes:**\n- Preventive care (100% covered)\n- Doctor visits (copay applies)\n- Emergency care\n- Prescription drugs\n- Mental health services\n\n**Enrollment:**\n- New employees: 30 days from start date\n- Annual open enrollment: November 1-15\n- Qualifying life events: 30 days from event\n\n### Dental Insurance\n\n**Coverage:**\n- Preventive care: 100% covered\n- Basic procedures: 80% covered\n- Major procedures: 50% covered\n- Annual maximum: $1,500 per person\n\n### Vision Insurance\n\n**Benefits:**\n- Annual eye exam: 100% covered\n- Frames: $150 allowance every 2 years\n- Lenses: 100% covered\n- Contact lenses: $150 allowance annually\n\n## Retirement Benefits\n\n### 401(k) Plan\n\n**Company Match:**\n- 100% match up to 3% of salary\n- 50% match on next 2% of salary\n- Maximum company contribution: 4% of salary\n\n**Vesting Schedule:**\n- Immediate vesting on employee contributions\n- Company match vests over 3 years\n- 100% vested after 3 years of service\n\n**Investment Options:**\n- Target-date funds\n- Index funds\n- Bond funds\n- Company stock\n\n### Pension Plan (Legacy Employees)\n\n**Eligibility:**\n- Employees hired before January 1, 2020\n- 5 years of service required for vesting\n- Normal retirement age: 65\n\n## Time Off Benefits\n\n### Paid Time Off (PTO)\n\n**Accrual Rates:**\n- 0-2 years: 15 days annually\n- 3-7 years: 20 days annually  \n- 8+ years: 25 days annually\n\n**Usage Rules:**\n- Must be pre-approved by manager\n- Minimum 4-hour increments\n- Maximum carryover: 40 hours\n\n### Holidays\n\n**Company Holidays (11 days):**\n- New Year's Day\n- Martin Luther King Jr. Day\n- Presidents' Day\n- Memorial Day\n- Independence Day\n- Labor Day\n- Thanksgiving (2 days)\n- Christmas Eve\n- Christmas Day\n- New Year's Eve\n- Floating holiday (employee choice)\n\n### Sick Leave\n\n**Accrual:**\n- 8 hours per month\n- Maximum accrual: 480 hours\n- No payout upon termination\n\n**Usage:**\n- Personal illness\n- Family member illness\n- Medical appointments\n- Mental health days\n\n## Additional Benefits\n\n### Flexible Spending Accounts (FSA)\n\n**Healthcare FSA:**\n- Annual contribution limit: $3,050\n- Use for medical expenses not covered by insurance\n- \"Use it or lose it\" policy\n\n**Dependent Care FSA:**\n- Annual contribution limit: $5,000\n- Use for childcare or elder care expenses\n- Tax-free deductions from paycheck\n\n### Life Insurance\n\n**Basic Life Insurance:**\n- Coverage: 2x annual salary (company paid)\n- Maximum: $500,000\n- Automatic coverage for all employees\n\n**Voluntary Life Insurance:**\n- Additional coverage available for purchase\n- Employee: Up to 5x salary\n- Spouse: Up to $250,000\n- Children: $10,000 per child\n\n### Disability Insurance\n\n**Short-Term Disability:**\n- 60% of salary replacement\n- Maximum 26 weeks\n- Company-paid benefit\n\n**Long-Term Disability:**\n- 60% of salary replacement  \n- Benefits begin after 26 weeks\n- Coverage to age 65\n\n### Employee Assistance Program (EAP)\n\n**Services Available:**\n- Confidential counseling (3 sessions free)\n- Financial consultation\n- Legal consultation  \n- Work-life balance resources\n- Crisis intervention\n\n**Contact:**\n- Phone: 1-800-EAP-HELP\n- Website: www.eapservices.com\n- Available 24/7/365\n\n### Professional Development\n\n**Tuition Reimbursement:**\n- Up to $5,000 per year\n- Must be job-related courses\n- Requires manager approval\n- Maintain \"C\" grade or better\n\n**Training Budget:**\n- $2,000 per employee annually\n- Conferences, workshops, certifications\n- Professional memberships covered\n\n### Work-Life Balance\n\n**Flexible Work Arrangements:**\n- Remote work options (manager approval)\n- Flexible schedules\n- Compressed work weeks\n- Job sharing opportunities\n\n**Wellness Programs:**\n- On-site fitness center\n- Health screenings\n- Flu shots\n- Wellness challenges\n- Mental health resources\n\n## Enrollment and Changes\n\n### How to Enroll\n\n1. **New Employees:**\n   - HR will schedule benefits meeting\n   - Complete enrollment online at benefits.company.com\n   - Submit within 30 days of hire date\n\n2. **Annual Open Enrollment:**\n   - November 1-15 each year\n   - Make changes for following year\n   - No changes allowed outside this period (except qualifying events)\n\n### Qualifying Life Events\n\n**Events Allowing Mid-Year Changes:**\n- Marriage or divorce\n- Birth or adoption of child\n- Death of spouse/dependent\n- Loss of other coverage\n- Change in employment status\n\n**Documentation Required:**\n- Marriage certificate\n- Birth certificate\n- Court documents\n- Insurance termination letter\n\n### Contact Information\n\n**Benefits Administration:**\n- **Email**: benefits@company.com\n- **Phone**: 555-BENEFITS (236-3348)\n- **Hours**: Monday-Friday, 8 AM - 5 PM\n- **Location**: HR Department, Building A, Room 305\n\n**Insurance Providers:**\n- **Medical**: BlueCross BlueShield - 1-800-BCBS-HELP\n- **Dental**: Delta Dental - 1-800-DELTA-OK  \n- **Vision**: VSP - 1-800-VSP-MEMBER\n- **Life/Disability**: MetLife - 1-800-GET-MET8\n\n## Important Deadlines\n\n**Annual Deadlines:**\n- Open enrollment: November 1-15\n- FSA election changes: During open enrollment only\n- 401(k) changes: Anytime (online)\n- Beneficiary updates: Anytime\n\n**New Employee Deadlines:**\n- Benefits election: 30 days from start date\n- 401(k) enrollment: Immediate (auto-enrolled at 3%)\n- Dependent verification: 60 days from enrollment\n\n## Frequently Asked Questions\n\n**Q: What happens to my benefits if I go on leave?**\nA: Benefits continue during approved FMLA leave. You're responsible for premium payments.\n\n**Q: Can I change my 401(k) contribution anytime?**\nA: Yes, changes can be made online anytime and take effect the next payroll period.\n\n**Q: Are domestic partners covered under family plans?**\nA: Yes, registered domestic partners are treated the same as spouses for benefits purposes.\n\n**Q: What if I miss the enrollment deadline?**\nA: You must wait until the next open enrollment unless you have a qualifying life event.\n\n**Q: How do I add a new baby to my insurance?**\nA: Contact HR within 30 days of birth. Coverage is retroactive to the birth date.\n\nFor additional questions or assistance, contact the HR Benefits team at benefits@company.com or 555-BENEFITS.",
+      "category": "HR Policies",
+      "subcategory": "Benefits",
+      "topic": "Employee Benefits",
+      "workflow_state": "Published", 
+      "valid": true,
+      "published": "2023-01-10T09:00:00Z",
+      "updated": "2024-01-15T10:00:00Z",
+      "created_by": "jennifer.davis",
+      "owned_by": "hr.team",
+      "author": "Jennifer Davis",
+      "kb_knowledge_base": "HR Self Service",
+      "kb_category": "Benefits and Compensation",
+      "rating": 4.9,
+      "views": 3200,
+      "helpful_count": 1245,
+      "not_helpful_count": 18,
+      "tags": ["benefits", "health insurance", "401k", "pto", "enrollment"],
+      "related_articles": ["KB004002", "KB004003", "KB005002"],
+      "attachments": [
+        {
+          "name": "Benefits_Summary_2024.pdf",
+          "size": "4.1 MB", 
+          "type": "application/pdf"
+        },
+        {
+          "name": "Enrollment_Checklist.pdf",
+          "size": "856 KB",
+          "type": "application/pdf"
+        }
+      ],
+      "approval_status": "approved",
+      "review_date": "2024-07-01T09:00:00Z"
+    },
+    {
+      "article_id": "KB005001",
+      "number": "KB005001",
+      "sys_id": "kb6f7890123456a1b2c3d4e5",
+      "title": "Email and Calendar Setup on Mobile Devices",
+      "short_description": "Step-by-step guide for configuring company email and calendar on smartphones and tablets",
+      "text": "# Mobile Email & Calendar Setup\n\n## Before You Begin\n\n**Prerequisites:**\n- Active company email account\n- Mobile device (iOS 12+ or Android 8+)\n- Device must support modern security protocols\n- MFA may be required for setup\n\n**Security Requirements:**\n- Device passcode/biometric lock required\n- Company may enforce additional security policies\n- Remote wipe capability will be enabled\n\n## iOS Setup (iPhone/iPad)\n\n### Option 1: Outlook App (Recommended)\n\n1. **Download Microsoft Outlook** from the App Store\n2. **Open the app** and tap \"Get Started\"\n3. **Enter your email address**: yourname@company.com\n4. **Tap \"Add Account\"**\n5. **Enter your password** when prompted\n6. **Complete MFA** if required (authenticator app or SMS)\n7. **Allow notifications** for email alerts\n8. **Setup complete** - your email and calendar are now synced\n\n### Option 2: Built-in Mail App\n\n1. **Open Settings** on your device\n2. **Tap \"Mail\"** then \"Accounts\"\n3. **Tap \"Add Account\"** then \"Exchange\"\n4. **Enter account information:**\n   - Email: yourname@company.com\n   - Server: outlook.office365.com\n   - Domain: (leave blank)\n   - Username: yourname@company.com\n   - Password: your company password\n5. **Enable desired services** (Mail, Contacts, Calendars)\n6. **Tap \"Save\"**\n\n### iOS Security Setup\n\n1. **Accept company policies** when prompted\n2. **Install management profile** if required\n3. **Set up app-specific passwords** if using two-factor authentication\n4. **Configure sync settings:**\n   - Mail: Last 30 days\n   - Calendar: Last 6 months\n   - Contacts: All\n\n## Android Setup\n\n### Option 1: Outlook App (Recommended)\n\n1. **Download Microsoft Outlook** from Google Play Store\n2. **Open app** and tap \"Get Started\"\n3. **Enter email**: yourname@company.com\n4. **Tap \"Continue\"**\n5. **Enter password** and complete MFA\n6. **Grant permissions** for notifications and contacts\n7. **Choose sync preferences**\n8. **Setup complete**\n\n### Option 2: Gmail App\n\n1. **Open Gmail app**\n2. **Tap menu** (three lines) then \"Add account\"\n3. **Select \"Outlook, Hotmail and Live\"**\n4. **Enter email address**: yourname@company.com\n5. **Enter password** and authenticate\n6. **Choose account name** (e.g., \"Work\")\n7. **Tap \"Next\"** to complete setup\n\n### Option 3: Built-in Email App\n\n1. **Open Email app** (varies by manufacturer)\n2. **Add account** then select \"Exchange\"\n3. **Enter server settings:**\n   - Email: yourname@company.com\n   - Password: your company password\n   - Server: outlook.office365.com\n   - Port: 993 (IMAP) or 995 (POP3)\n   - Security: SSL/TLS\n4. **Complete setup** and sync\n\n## Calendar Configuration\n\n### Outlook App Calendar\n\n**Features Available:**\n- View multiple calendars\n- Meeting responses\n- Room booking\n- Shared calendars\n- Scheduling assistant\n\n**Setup:**\n1. **Open Outlook app**\n2. **Tap Calendar icon** at bottom\n3. **Calendars sync automatically** with email setup\n4. **Customize view** (day, week, month)\n5. **Enable notifications** for meetings\n\n### Built-in Calendar Apps\n\n**iOS Calendar:**\n1. Calendar syncs automatically with Exchange setup\n2. **Open Calendar app**\n3. **Tap \"Calendars\"** to show/hide different calendars\n4. **Configure alerts** in Settings > Calendar\n\n**Google Calendar (Android):**\n1. **Open Google Calendar**\n2. **Tap menu** then \"Add account\"\n3. **Select Exchange** and enter company email\n4. **Choose sync frequency**\n\n## Troubleshooting Common Issues\n\n### Authentication Problems\n\n**\"Invalid Credentials\" Error:**\n- Verify username is full email address\n- Ensure password is current (not expired)\n- Check if account is locked (contact IT)\n- Try resetting password\n\n**MFA Issues:**\n- Ensure authenticator app is working\n- Check phone signal for SMS codes\n- Use backup codes if available\n- Contact IT for MFA reset\n\n### Sync Problems\n\n**Email Not Syncing:**\n- Check internet connection\n- Verify account settings are correct\n- Try removing and re-adding account\n- Clear app cache (Android)\n\n**Calendar Not Updating:**\n- Force sync by pulling down to refresh\n- Check if calendar is enabled in account settings\n- Verify time zone settings are correct\n- Restart the app\n\n**Contacts Missing:**\n- Ensure contacts sync is enabled in account settings\n- Check if contacts are in correct folder\n- May take time for initial sync to complete\n\n### Performance Issues\n\n**Slow Performance:**\n- Reduce sync frequency (check every 30 minutes vs. push)\n- Limit sync to last 30 days of email\n- Close other apps running in background\n- Restart your device\n\n**Battery Drain:**\n- Change from push to fetch (every 15-30 minutes)\n- Disable sync for less important folders\n- Turn off email notifications for non-urgent folders\n- Use dark mode if available\n\n## Security Best Practices\n\n### Device Security\n\n**Required Settings:**\n- Screen lock (PIN, password, or biometric)\n- Auto-lock after 5 minutes or less\n- Automatic updates enabled\n- Only install apps from official stores\n\n**Prohibited Activities:**\n- Don't jailbreak (iOS) or root (Android) devices\n- Avoid public WiFi for sensitive email\n- Don't save passwords in browsers\n- Don't share device with others for work email\n\n### App Security\n\n**Email Security:**\n- Use Outlook app when possible (best security)\n- Enable app password/biometric lock\n- Log out when not using for extended periods\n- Don't forward company email to personal accounts\n\n**Data Protection:**\n- Company can remotely wipe corporate data\n- Personal data remains untouched during wipe\n- Regular backups recommended for personal data\n- Separate work and personal profiles when available\n\n## Advanced Features\n\n### Outlook Mobile Features\n\n**Focused Inbox:**\n- Automatically sorts important email\n- Customize which senders go to Focused\n- Set different notifications for Focused vs Other\n\n**Schedule Send:**\n- Write emails and schedule delivery\n- Useful for different time zones\n- Access via compose menu\n\n**Quick Actions:**\n- Swipe gestures for archive, delete, flag\n- Customizable swipe actions\n- Voice dictation for replies\n\n### Integration Features\n\n**Microsoft Teams:**\n- Join meetings directly from calendar\n- Chat with meeting participants\n- Access shared files\n\n**OneDrive:**\n- Attach files from cloud storage\n- Automatic saving of email attachments\n- Sync files for offline access\n\n**SharePoint:**\n- Access team sites and documents\n- Collaborate on documents\n- Receive notifications for updates\n\n## Supported Devices\n\n### iOS Devices\n- iPhone 6s and newer\n- iPad Air 2 and newer\n- iPad mini 4 and newer\n- iPod touch 7th generation\n\n### Android Devices\n- Android 8.0 (API level 26) or higher\n- 2 GB RAM minimum\n- ARM or x86 processor\n- Google Play Services required\n\n## Getting Help\n\n### Self-Help Resources\n- **Microsoft Support**: https://support.microsoft.com\n- **Device-specific guides**: Available on manufacturer websites\n- **Video tutorials**: Company intranet training section\n\n### IT Support\n- **Phone**: 555-HELP (4357)\n- **Email**: mobile-support@company.com\n- **Portal**: Submit mobile device assistance request\n- **Walk-in**: IT Service Desk, Building A, Room 101\n\n### Information to Provide When Seeking Help\n- Device model and operating system version\n- Email app being used\n- Specific error messages\n- When the issue started\n- What you were trying to do\n- Screenshot of error (if possible)\n\n## Company Policies\n\n### Acceptable Use\n- Company email is for business purposes\n- Personal use should be minimal and appropriate\n- All email is subject to company monitoring\n- Follow company confidentiality policies\n\n### Device Management\n- Company reserves right to remote wipe\n- Security policies will be enforced\n- Non-compliant devices may be blocked\n- Regular security updates required\n\n### Data Retention\n- Email retained according to company policy\n- Deleted items may be recoverable\n- Legal hold may prevent deletion\n- Contact IT before device disposal",
+      "category": "IT Support",
+      "subcategory": "Mobile Devices",
+      "topic": "Email Setup",
+      "workflow_state": "Published",
+      "valid": true,
+      "published": "2023-02-15T09:00:00Z",
+      "updated": "2024-01-11T15:30:00Z",
+      "created_by": "mobile.team",
+      "owned_by": "mobile.team",
+      "author": "Carlos Garcia",
+      "kb_knowledge_base": "IT Mobile Support",
+      "kb_category": "Mobile Applications",
+      "rating": 4.8,
+      "views": 1890,
+      "helpful_count": 723,
+      "not_helpful_count": 19,
+      "tags": ["mobile", "email", "calendar", "outlook", "ios", "android"],
+      "related_articles": ["KB005002", "KB001002", "KB003001"],
+      "attachments": [
+        {
+          "name": "Mobile_Setup_Screenshots_iOS.pdf",
+          "size": "5.2 MB",
+          "type": "application/pdf"
+        },
+        {
+          "name": "Mobile_Setup_Screenshots_Android.pdf",
+          "size": "4.8 MB", 
+          "type": "application/pdf"
+        }
+      ],
+      "approval_status": "approved",
+      "review_date": "2024-05-15T09:00:00Z"
+    }
+  ],
+  "categories": [
+    {
+      "category_name": "IT Support",
+      "description": "Information technology support articles and troubleshooting guides",
+      "article_count": 4,
+      "subcategories": [
+        "Account Management",
+        "Security", 
+        "Remote Access",
+        "Mobile Devices"
+      ]
+    },
+    {
+      "category_name": "HR Policies",
+      "description": "Human resources policies, procedures, and benefits information", 
+      "article_count": 1,
+      "subcategories": [
+        "Benefits",
+        "Policies",
+        "Procedures"
+      ]
+    },
+    {
+      "category_name": "General Information",
+      "description": "General company information and common procedures",
+      "article_count": 1,
+      "subcategories": [
+        "Service Requests",
+        "Company Policies",
+        "Procedures"
+      ]
+    },
+    {
+      "category_name": "Troubleshooting",
+      "description": "Problem resolution guides and diagnostic procedures",
+      "article_count": 0,
+      "subcategories": [
+        "Hardware Issues",
+        "Software Problems",
+        "Network Issues"
+      ]
+    },
+    {
+      "category_name": "How-To Guides",
+      "description": "Step-by-step instructions for common tasks",
+      "article_count": 0,
+      "subcategories": [
+        "Software Usage",
+        "System Configuration",
+        "Best Practices"
+      ]
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "kb_name": "IT Self Service",
+      "description": "Self-service IT support and troubleshooting articles",
+      "manager": "john.smith",
+      "article_count": 2
+    },
+    {
+      "kb_name": "IT Security", 
+      "description": "Information security policies and procedures",
+      "manager": "rachel.kim",
+      "article_count": 1
+    },
+    {
+      "kb_name": "Service Management",
+      "description": "Service management processes and procedures",
+      "manager": "lisa.wang", 
+      "article_count": 1
+    },
+    {
+      "kb_name": "IT Infrastructure",
+      "description": "Infrastructure setup and configuration guides",
+      "manager": "james.thompson",
+      "article_count": 1
+    },
+    {
+      "kb_name": "HR Self Service",
+      "description": "Human resources self-service information",
+      "manager": "jennifer.davis",
+      "article_count": 1
+    },
+    {
+      "kb_name": "IT Mobile Support",
+      "description": "Mobile device support and configuration",
+      "manager": "carlos.garcia",
+      "article_count": 1
+    }
+  ]
+}
